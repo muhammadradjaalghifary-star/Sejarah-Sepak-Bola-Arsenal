@@ -27,7 +27,7 @@
       <a class="navlink" href="index.html">Beranda</a><a class="navlink" href="asal-usul.html">Asal Usul</a><a class="navlink" href="stadion.html">Stadion</a>
       <div class="relative">
         <button id="eraBtn" class="navlink inline-flex items-center gap-1 text-ink font-semibold" aria-expanded="false" aria-controls="eraMenu">Sejarah per Era <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-        <div id="eraMenu" hidden class="absolute right-0 top-full mt-2 w-80 rounded-xl border border-line bg-paper p-2 shadow-[0_12px_40px_-12px_rgba(22,24,29,.25)]"><a href="era-2000-2005.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2">
+        <div id="eraMenu" data-open="false" inert class="drop absolute right-0 top-full mt-2 w-80 rounded-xl border border-line bg-paper p-2 shadow-[0_12px_40px_-12px_rgba(22,24,29,.25)]"><a href="era-2000-2005.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2">
       <span class="t-sm font-semibold">2000–2005</span><span class="t-xs text-muted">Era Emas Wenger</span></a><a href="era-2006-2010.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2" aria-current="page">
       <span class="t-sm font-semibold">2006–2010</span><span class="t-xs text-muted">Rumah Baru, Tim Muda</span></a><a href="era-2011-2015.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2">
       <span class="t-sm font-semibold">2011–2015</span><span class="t-xs text-muted">Menghapus Puasa Gelar</span></a><a href="era-2016-2020.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2">
@@ -36,13 +36,13 @@
       </div>
     </nav>
     <button id="menuBtn" class="grid h-11 w-11 place-items-center rounded-full bg-paper2 transition-colors hover:bg-line lg:hidden" aria-expanded="false" aria-controls="mobileMenu" aria-label="Buka menu">
-      <svg id="iconOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <svg id="iconClose" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
     <span class="pointer-events-none absolute inset-0 overflow-hidden rounded-full" aria-hidden="true"><span class="progress absolute inset-x-6 bottom-0 block h-[2px] rounded-full bg-gunner"></span></span>
   </div>
 </header>
-  <div id="mobileMenu" hidden class="menu-panel nav-sheet fixed inset-x-3 top-[76px] z-[45] max-h-[calc(100dvh-88px)] overflow-y-auto rounded-3xl sm:inset-x-5 lg:hidden">
+  <div id="menuScrim" class="menu-scrim fixed inset-0 z-[44] lg:hidden" aria-hidden="true"></div>
+  <div id="mobileMenu" data-open="false" inert class="menu-panel nav-sheet fixed inset-x-3 top-[76px] z-[45] max-h-[calc(100dvh-88px)] overflow-y-auto rounded-3xl sm:inset-x-5 lg:hidden">
     <div class="px-5 pb-6 pt-2">
       <nav aria-label="Navigasi HP">
         <a href="index.html" class="block border-b border-line py-4 font-display t-xl">Beranda</a><a href="asal-usul.html" class="block border-b border-line py-4 font-display t-xl">Asal Usul</a><a href="stadion.html" class="block border-b border-line py-4 font-display t-xl">Stadion</a>
@@ -106,9 +106,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="chip">Tanpa trofi besar</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Laga kompetitif pertama di Emirates berakhir 1–1 melawan Aston Villa, dengan Gilberto Silva mencetak gol pertama Arsenal di stadion baru. Tim muda Arsenal mencapai final Piala Liga, tetapi kalah 2–1 dari Chelsea di Cardiff. Musim ini juga menjadi musim terakhir Thierry Henry sebelum pindah ke Barcelona.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">4</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">68</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">19-11-8</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">63:35</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Robin van Persie (13) di semua kompetisi · liga: Robin van Persie 11</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2006/07</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Musim pertama di Emirates Stadium yang berkapasitas lebih dari 60.000 kursi. Era lama berakhir: Dennis Bergkamp pensiun, Robert Pirès dan Sol Campbell pergi, dan Ashley Cole pindah ke Chelsea dengan William Gallas sebagai bagian dari kesepakatan.</p><p>Cedera Henry membuat Arsenal kesulitan mencetak gol secara konsisten, dan tim finis keempat dengan 68 poin. Robin van Persie menjadi pencetak gol terbanyak dengan 13 gol di semua kompetisi.</p><p>Tim muda Arsenal mencapai final Piala Liga, tetapi kalah 1–2 dari Chelsea dalam laga yang diwarnai keributan dan kartu merah untuk Kolo Touré serta Adebayor. Di Liga Champions, Arsenal tersingkir dari PSV di babak 16 besar.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">19 Agu 2006</p><p class="mt-1 font-semibold leading-snug">Arsenal 1–1 Aston Villa</p><p class="t-sm mt-2 text-muted">Laga resmi pertama di Emirates Stadium.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">9 Jan 2007</p><p class="mt-1 font-semibold leading-snug">Liverpool 3–6 Arsenal</p><p class="t-sm mt-2 text-muted">Piala Liga. Kekalahan kandang terbesar Liverpool di Anfield dalam 76 tahun.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">21 Jan 2007</p><p class="mt-1 font-semibold leading-snug">Arsenal 2–1 Man United</p><p class="t-sm mt-2 text-muted">Gol sundulan Henry di menit ke-93 pada pertemuan ke-200 kedua klub.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Babak kelima — kalah 0–1 dari Blackburn di laga ulang</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Final — kalah 1–2 dari Chelsea</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Champions: 16 besar, kalah agregat 1–2 dari PSV</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Alex Song</li><li class="chip">Tomáš Rosický</li><li class="chip">Júlio Baptista</li><li class="chip">William Gallas</li><li class="chip">Denílson</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Dennis Bergkamp</li><li class="chip">Robert Pires</li><li class="chip">Sol Campbell</li><li class="chip">Ashley Cole</li><li class="chip">José Antonio Reyes</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2006%E2%80%9307_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2006/07</a></p>
     </div>
   </article>
   <article id="musim-2007-08" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
@@ -129,9 +154,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="chip">Tanpa trofi besar</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Dipimpin Cesc Fàbregas yang baru berusia 20 tahun, Arsenal memuncaki klasemen selama berbulan-bulan. Momentum runtuh setelah cedera parah Eduardo da Silva di Birmingham pada Februari 2008, dan Arsenal akhirnya finis ketiga. Emmanuel Adebayor menjadi andalan dengan 24 gol liga.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">3</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">83</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">24-11-3</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">74:31</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Emmanuel Adebayor (30) di semua kompetisi · liga: Emmanuel Adebayor 24</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2007/08</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Thierry Henry pindah ke Barcelona dan Fàbregas menjadi motor tim. Arsenal tampil memukau di paruh pertama musim, mencatat 28 laga beruntun tanpa kalah di semua kompetisi, dan memimpin klasemen hingga Februari.</p><p>Cedera parah Eduardo di Birmingham menjadi titik balik. Arsenal hanya menang sekali dalam tujuh laga liga berikutnya dan turun ke peringkat ketiga, meski 83 poin adalah rekor tertinggi untuk tim peringkat ketiga dalam format 38 laga.</p><p>Emmanuel Adebayor menjadi bintang dengan 30 gol di semua kompetisi. Namun tersingkir di semua piala membuat Arsenal menjalani musim ketiga berturut-turut tanpa trofi.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">12 Nov 2007</p><p class="mt-1 font-semibold leading-snug">Arsenal 3–1 Reading</p><p class="t-sm mt-2 text-muted">Adebayor mencetak gol ke-1.000 Arsenal di Premier League.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">23 Feb 2008</p><p class="mt-1 font-semibold leading-snug">Birmingham 2–2 Arsenal</p><p class="t-sm mt-2 text-muted">Eduardo patah kaki di menit-menit awal; tim kehilangan momentum juara.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">8 Apr 2008</p><p class="mt-1 font-semibold leading-snug">Liverpool 4–2 Arsenal</p><p class="t-sm mt-2 text-muted">Perempat final Liga Champions yang menegangkan di Anfield.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Babak kelima — kalah 0–4 dari Man United</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Semifinal — kalah agregat 2–6 dari Tottenham</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Champions: perempat final, kalah agregat 3–5 dari Liverpool</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Łukasz Fabiański</li><li class="chip">Eduardo</li><li class="chip">Håvard Nordtveit</li><li class="chip">Bacary Sagna</li><li class="chip">Lassana Diarra</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Thierry Henry</li><li class="chip">Freddie Ljungberg</li><li class="chip">José Antonio Reyes</li><li class="chip">Jérémie Aliadière</li><li class="chip">Lassana Diarra</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2007%E2%80%9308_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2007/08</a></p>
     </div>
   </article>
   <article id="musim-2008-09" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
@@ -152,9 +202,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="chip">Tanpa trofi besar</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Kedatangan Andrey Arshavin pada Januari menghidupkan paruh kedua musim, termasuk empat golnya di Anfield dalam laga 4–4. Arsenal mencapai semifinal Liga Champions dan Piala FA, tetapi kalah dari Manchester United dan Chelsea. Proses pembangunan kembali skuad masih berjalan dengan banyak pemain berusia awal 20-an.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">4</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">72</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">20-12-6</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">68:37</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Robin van Persie (20) di semua kompetisi · liga: Robin van Persie 11</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2008/09</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Arsenal kehilangan Mathieu Flamini, Alexander Hleb, dan Gilberto Silva di musim panas. Aaron Ramsey dan Samir Nasri datang, dan Fàbregas resmi menjadi kapten pada November setelah William Gallas dicopot.</p><p>Cedera Fàbregas selama empat bulan membuat lini tengah rapuh, tetapi kedatangan Andrey Arshavin pada Januari memberi energi baru. Arsenal finis keempat dengan 72 poin.</p><p>Tim mencapai semifinal Liga Champions dan Piala FA, tetapi kalah dari Manchester United dan Chelsea. Ini menjadi musim keempat beruntun tanpa trofi untuk pertama kalinya sejak 1986.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">29 Okt 2008</p><p class="mt-1 font-semibold leading-snug">Arsenal 4–4 Tottenham</p><p class="t-sm mt-2 text-muted">Derbi London utara yang gila: Arsenal unggul 4–2, lalu disamakan di menit akhir.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">8 Nov 2008</p><p class="mt-1 font-semibold leading-snug">Arsenal 2–1 Man United</p><p class="t-sm mt-2 text-muted">Dua gol Samir Nasri mengalahkan sang juara bertahan.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">21 Apr 2009</p><p class="mt-1 font-semibold leading-snug">Liverpool 4–4 Arsenal</p><p class="t-sm mt-2 text-muted">Andrey Arshavin mencetak empat gol di Anfield.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Semifinal — kalah 1–2 dari Chelsea</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Perempat final — kalah 0–2 dari Burnley</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Champions: semifinal, kalah agregat 1–4 dari Man United</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Aaron Ramsey</li><li class="chip">Samir Nasri</li><li class="chip">Amaury Bischoff</li><li class="chip">Mikaël Silvestre</li><li class="chip">Andrey Arshavin</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Jens Lehmann</li><li class="chip">Mathieu Flamini</li><li class="chip">Alexander Hleb</li><li class="chip">Gilberto Silva</li><li class="chip">Justin Hoyte</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2008%E2%80%9309_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2008/09</a></p>
     </div>
   </article>
   <article id="musim-2009-10" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
@@ -175,9 +250,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="chip">Tanpa trofi besar</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Arsenal bersaing di papan atas hingga April, tetapi kalah dari Barcelona di perempat final Liga Champions — Lionel Messi mencetak empat gol di leg kedua. Fàbregas dan Robin van Persie tampil cemerlang namun sering terganggu cedera. Rentang empat besar tetap terjaga, menjaga keuangan klub yang sedang melunasi stadion.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">3</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">75</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">23-6-9</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">83:41</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Cesc Fàbregas (19) di semua kompetisi · liga: Cesc Fàbregas 15</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2009/10</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Emmanuel Adebayor dan Kolo Touré dijual ke Manchester City, dan Thomas Vermaelen datang dari Ajax. Arsenal tampil sangat produktif, mencetak 115 gol di semua kompetisi dengan Fàbregas sebagai pencetak gol terbanyak.</p><p>Musim terguncang pada Februari ketika Aaron Ramsey patah kaki di Stoke. Arsenal sempat bersaing untuk gelar hingga April, tetapi kekalahan beruntun di akhir musim menempatkan tim di peringkat ketiga.</p><p>Di Liga Champions, Lionel Messi mencetak empat gol di leg kedua perempat final dan menyingkirkan Arsenal. Klub tetap menerima penghargaan Fair Play Premier League.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">15 Agu 2009</p><p class="mt-1 font-semibold leading-snug">Everton 1–6 Arsenal</p><p class="t-sm mt-2 text-muted">Pembuka liga yang meyakinkan dan debut Thomas Vermaelen.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">31 Mar 2010</p><p class="mt-1 font-semibold leading-snug">Arsenal 2–2 Barcelona</p><p class="t-sm mt-2 text-muted">Bangkit dari 0–2; Fàbregas menyamakan skor lewat penalti.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">18 Apr 2010</p><p class="mt-1 font-semibold leading-snug">Wigan 3–2 Arsenal</p><p class="t-sm mt-2 text-muted">Kebobolan tiga gol dalam sepuluh menit terakhir setelah unggul 2–0.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Babak keempat — kalah 1–3 dari Stoke</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Babak kelima — kalah 0–3 dari Man City</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Champions: perempat final, kalah agregat 3–6 dari Barcelona</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Thomas Vermaelen</li><li class="chip">Samuel Galindo</li><li class="chip">Sol Campbell</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Emmanuel Adebayor</li><li class="chip">Kolo Touré</li><li class="chip">Amaury Bischoff</li><li class="chip">Rui Fonte</li><li class="chip">Paul Rodgers</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2009%E2%80%9310_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2009/10</a></p>
     </div>
   </article>
   <article id="musim-2010-11" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
@@ -198,9 +298,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="chip">Tanpa trofi besar</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Arsenal mengalahkan Barcelona 2–1 di Emirates pada Februari dan masih bersaing di empat kompetisi. Namun salah komunikasi antara Laurent Koscielny dan Wojciech Szczęsny di menit akhir membuat Arsenal kalah 2–1 dari Birmingham di final Piala Liga. Setelahnya performa merosot dan musim ditutup di posisi empat.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">4</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">68</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">19-11-8</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">72:43</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Robin van Persie (22) di semua kompetisi · liga: Robin van Persie 18</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2010/11</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Laurent Koscielny dan Marouane Chamakh datang, dan Wenger memperpanjang kontraknya hingga 2014. Hingga akhir Februari, Arsenal berjarak hanya satu poin dari pemimpin klasemen Manchester United dan masih hidup di empat kompetisi.</p><p>Kekalahan di final Piala Liga memicu kemerosotan. Arsenal tersingkir dari Barcelona dan Manchester United dalam hitungan hari, lalu hanya menang satu laga liga sepanjang Maret dan April, hingga finis keempat.</p><p>Van Persie menjadi pencetak gol terbanyak dengan 22 gol. Di luar lapangan, Stan Kroenke menjadi pemegang saham mayoritas dengan kepemilikan 63 persen.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">16 Feb 2011</p><p class="mt-1 font-semibold leading-snug">Arsenal 2–1 Barcelona</p><p class="t-sm mt-2 text-muted">Gol Van Persie dan Arshavin membalikkan keadaan atas tim terbaik dunia saat itu.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">5 Feb 2011</p><p class="mt-1 font-semibold leading-snug">Newcastle 4–4 Arsenal</p><p class="t-sm mt-2 text-muted">Unggul 4–0 saat jeda, lalu disamakan di babak kedua.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">27 Feb 2011</p><p class="mt-1 font-semibold leading-snug">Arsenal 1–2 Birmingham</p><p class="t-sm mt-2 text-muted">Final Piala Liga. Salah paham Koscielny dan Szczęsny berujung gol kemenangan Birmingham di menit ke-89.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Perempat final — kalah 0–2 dari Man United</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Final — kalah 1–2 dari Birmingham</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Champions: 16 besar, kalah agregat 3–4 dari Barcelona</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Marouane Chamakh</li><li class="chip">Laurent Koscielny</li><li class="chip">Sébastien Squillaci</li><li class="chip">Ryo Miyaichi</li><li class="chip">Jens Lehmann</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Eduardo</li><li class="chip">Philippe Senderos</li><li class="chip">William Gallas</li><li class="chip">Mikaël Silvestre</li><li class="chip">Sol Campbell</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2010%E2%80%9311_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2010/11</a></p>
     </div>
   </article>
   <p class="t-xs border-t border-line pt-6 text-muted">Foto jersey kandang resmi tiap musim bersumber dari <a class="underline underline-offset-2 hover:text-ink" href="https://www.footballkitarchive.com/arsenal-fc-kits-t9/" target="_blank" rel="noopener">Football Kit Archive</a>. Lambang dan desain jersey adalah merek dagang Arsenal FC dan pabrikannya.</p>

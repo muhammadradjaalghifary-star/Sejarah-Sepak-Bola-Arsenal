@@ -3,30 +3,36 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
 
-  // Menu HP
+  // Menu HP: panel & ikon beranimasi halus lewat CSS (data-open).
   const menuBtn = $('#menuBtn');
   const panel = $('#mobileMenu');
+  const scrim = $('#menuScrim');
   if (menuBtn && panel) {
+    $$('a, .eyebrow', panel).forEach((el, i) => el.style.setProperty('--i', i));
     const setOpen = (open) => {
       menuBtn.setAttribute('aria-expanded', String(open));
-      panel.hidden = !open;
-      document.body.style.overflow = open ? 'hidden' : '';
-      $('#iconOpen').classList.toggle('hidden', open);
-      $('#iconClose').classList.toggle('hidden', !open);
+      menuBtn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+      panel.dataset.open = String(open);
+      panel.inert = !open;
+      scrim && scrim.classList.toggle('on', open);
+      document.documentElement.style.overflow = open ? 'hidden' : '';
     };
     menuBtn.addEventListener('click', () => setOpen(menuBtn.getAttribute('aria-expanded') !== 'true'));
+    scrim && scrim.addEventListener('click', () => setOpen(false));
     $$('a', panel).forEach((a) => a.addEventListener('click', () => setOpen(false)));
     window.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
-    window.matchMedia('(min-width: 1024px)').addEventListener('change', (m) => m.matches && setOpen(false));
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (q) => q.matches && setOpen(false));
   }
 
   // Dropdown era (desktop)
   const eraBtn = $('#eraBtn');
   const eraMenu = $('#eraMenu');
   if (eraBtn && eraMenu) {
-    const setEra = (open) => { eraBtn.setAttribute('aria-expanded', String(open)); eraMenu.hidden = !open; };
-    eraBtn.addEventListener('click', (e) => { e.stopPropagation(); setEra(eraMenu.hidden); });
-    document.addEventListener('click', (e) => { if (!eraMenu.contains(e.target)) setEra(false); });
+    $$('a', eraMenu).forEach((el, i) => el.style.setProperty('--i', i));
+    const isOpen = () => eraMenu.dataset.open === 'true';
+    const setEra = (open) => { eraBtn.setAttribute('aria-expanded', String(open)); eraMenu.dataset.open = String(open); eraMenu.inert = !open; };
+    eraBtn.addEventListener('click', (e) => { e.stopPropagation(); setEra(!isOpen()); });
+    document.addEventListener('click', (e) => { if (isOpen() && !eraMenu.contains(e.target)) setEra(false); });
     window.addEventListener('keydown', (e) => e.key === 'Escape' && setEra(false));
   }
 
@@ -98,8 +104,8 @@
         splits.push(st);
         g.set(h, { visibility: 'visible' });
         g.from(st.chars, {
-          yPercent: 110, autoAlpha: 0, duration: 0.7, ease: 'power3.out',
-          stagger: 0.025, delay: 0.1,
+          yPercent: 90, autoAlpha: 0, duration: 1.1, ease: 'expo.out',
+          stagger: 0.022, delay: 0.15,
           onComplete: () => st.revert(),
         });
       });
@@ -108,7 +114,7 @@
 
     // 2) Marquee: satu baris besar berjalan pelan tanpa putus.
     const tweens = Array.from(document.querySelectorAll('.marquee-track')).map((t) =>
-      g.to(t, { xPercent: -50, duration: 60, ease: 'none', repeat: -1 }));
+      g.to(t, { xPercent: -50, duration: 70, ease: 'none', repeat: -1, force3D: true }));
 
     // 3) Scramble: saat judul section terlihat, acak sebentar lalu susun jadi teks asli.
     const triggers = Array.from(document.querySelectorAll('[data-scramble]')).map((el) => {
@@ -123,11 +129,11 @@
             const txt = w.textContent;
             g.set(w, { display: 'inline-block', minWidth: w.offsetWidth });
             g.to(w, {
-              duration: 0.9, ease: 'none',
-              scrambleText: { text: txt, chars: 'abcdefghijklmnoprstuvwxyz', speed: 0.6, revealDelay: 0.25 },
+              duration: 1.1, ease: 'power1.out',
+              scrambleText: { text: txt, chars: 'abcdefghijklmnoprstuvwxyz', speed: 0.35, revealDelay: 0.3 },
             });
           });
-          g.delayedCall(1.05, () => { st.revert(); el.removeAttribute('aria-label'); });
+          g.delayedCall(1.25, () => { st.revert(); el.removeAttribute('aria-label'); });
         },
       });
     });

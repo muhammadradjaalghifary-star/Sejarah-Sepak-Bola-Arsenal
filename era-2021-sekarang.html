@@ -27,7 +27,7 @@
       <a class="navlink" href="index.html">Beranda</a><a class="navlink" href="asal-usul.html">Asal Usul</a><a class="navlink" href="stadion.html">Stadion</a>
       <div class="relative">
         <button id="eraBtn" class="navlink inline-flex items-center gap-1 text-ink font-semibold" aria-expanded="false" aria-controls="eraMenu">Sejarah per Era <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-        <div id="eraMenu" hidden class="absolute right-0 top-full mt-2 w-80 rounded-xl border border-line bg-paper p-2 shadow-[0_12px_40px_-12px_rgba(22,24,29,.25)]"><a href="era-2000-2005.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2">
+        <div id="eraMenu" data-open="false" inert class="drop absolute right-0 top-full mt-2 w-80 rounded-xl border border-line bg-paper p-2 shadow-[0_12px_40px_-12px_rgba(22,24,29,.25)]"><a href="era-2000-2005.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2">
       <span class="t-sm font-semibold">2000–2005</span><span class="t-xs text-muted">Era Emas Wenger</span></a><a href="era-2006-2010.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2">
       <span class="t-sm font-semibold">2006–2010</span><span class="t-xs text-muted">Rumah Baru, Tim Muda</span></a><a href="era-2011-2015.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2">
       <span class="t-sm font-semibold">2011–2015</span><span class="t-xs text-muted">Menghapus Puasa Gelar</span></a><a href="era-2016-2020.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2">
@@ -36,13 +36,13 @@
       </div>
     </nav>
     <button id="menuBtn" class="grid h-11 w-11 place-items-center rounded-full bg-paper2 transition-colors hover:bg-line lg:hidden" aria-expanded="false" aria-controls="mobileMenu" aria-label="Buka menu">
-      <svg id="iconOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <svg id="iconClose" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
     <span class="pointer-events-none absolute inset-0 overflow-hidden rounded-full" aria-hidden="true"><span class="progress absolute inset-x-6 bottom-0 block h-[2px] rounded-full bg-gunner"></span></span>
   </div>
 </header>
-  <div id="mobileMenu" hidden class="menu-panel nav-sheet fixed inset-x-3 top-[76px] z-[45] max-h-[calc(100dvh-88px)] overflow-y-auto rounded-3xl sm:inset-x-5 lg:hidden">
+  <div id="menuScrim" class="menu-scrim fixed inset-0 z-[44] lg:hidden" aria-hidden="true"></div>
+  <div id="mobileMenu" data-open="false" inert class="menu-panel nav-sheet fixed inset-x-3 top-[76px] z-[45] max-h-[calc(100dvh-88px)] overflow-y-auto rounded-3xl sm:inset-x-5 lg:hidden">
     <div class="px-5 pb-6 pt-2">
       <nav aria-label="Navigasi HP">
         <a href="index.html" class="block border-b border-line py-4 font-display t-xl">Beranda</a><a href="asal-usul.html" class="block border-b border-line py-4 font-display t-xl">Asal Usul</a><a href="stadion.html" class="block border-b border-line py-4 font-display t-xl">Stadion</a>
@@ -69,7 +69,7 @@
   <dl class="mt-10 grid grid-cols-3 gap-4 border-y border-line py-6">
     <div><dt class="sr-only">Tahun menunggu gelar liga</dt><dd><span class="block font-display t-xl font-medium">22</span><span class="t-xs mt-1 block text-muted">Tahun menunggu gelar liga</span></dd></div><div><dt class="sr-only">Poin juara 2025/26</dt><dd><span class="block font-display t-xl font-medium">85</span><span class="t-xs mt-1 block text-muted">Poin juara 2025/26</span></dd></div><div><dt class="sr-only">Total gelar juara Inggris</dt><dd><span class="block font-display t-xl font-medium">14</span><span class="t-xs mt-1 block text-muted">Total gelar juara Inggris</span></dd></div>
   </dl>
-  <p class="t-xs mt-3 text-muted">2 trofi (termasuk Community Shield) di era ini.</p>
+  <p class="t-xs mt-3 text-muted">3 trofi (termasuk Community Shield) di era ini.</p>
 </section>
 
 <div class="pointer-events-none sticky top-[76px] z-40 px-3 sm:px-5">
@@ -108,9 +108,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="chip">Tanpa trofi besar</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Arsenal kalah di tiga laga pertama tanpa mencetak gol. Arteta bertahan dengan skuad muda: Aaron Ramsdale, Ben White, dan Martin Ødegaard yang dipermanenkan. Arsenal hampir finis empat besar sebelum kalah di laga-laga akhir — namun fondasi tim sudah terbentuk.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">5</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">69</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">22-3-13</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">61:48</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Bukayo Saka (12) di semua kompetisi · liga: Bukayo Saka 11</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2021/22</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Arsenal menginvestasikan dana besar pada pemain muda: Ben White, Martin Ødegaard secara permanen, Aaron Ramsdale, dan Takehiro Tomiyasu. Musim dibuka dengan tiga kekalahan tanpa mencetak gol.</p><p>Tim termuda di Premier League itu bangkit dan sempat menguasai peringkat empat. Pada Desember, Aubameyang dicopot dari jabatan kapten karena pelanggaran disiplin dan pindah ke Barcelona pada Januari.</p><p>Kekalahan di pekan-pekan akhir, termasuk dari Tottenham dan Newcastle, membuat Arsenal finis kelima. Saka menjadi pencetak gol terbanyak dan Pemain Terbaik Musim Ini versi klub.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">28 Agu 2021</p><p class="mt-1 font-semibold leading-snug">Man City 5–0 Arsenal</p><p class="t-sm mt-2 text-muted">Tiga kekalahan beruntun di awal musim membuat Arsenal berada di dasar klasemen.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">26 Sep 2021</p><p class="mt-1 font-semibold leading-snug">Arsenal 3–1 Tottenham</p><p class="t-sm mt-2 text-muted">Derbi yang menjadi titik balik musim.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">22 Mei 2022</p><p class="mt-1 font-semibold leading-snug">Arsenal 5–1 Everton</p><p class="t-sm mt-2 text-muted">Laga terakhir musim; Arsenal finis kelima dan lolos ke Liga Eropa.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Babak ketiga — kalah 0–1 dari Nottingham Forest</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Semifinal — kalah agregat 0–2 dari Liverpool</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Tidak bermain di Eropa</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Nuno Tavares</li><li class="chip">Albert Sambi Lokonga</li><li class="chip">Ben White</li><li class="chip">Martin Ødegaard</li><li class="chip">Aaron Ramsdale</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">David Luiz</li><li class="chip">Joe Willock</li><li class="chip">Willian</li><li class="chip">Sead Kolašinac</li><li class="chip">Pierre-Emerick Aubameyang</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2021%E2%80%9322_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2021/22</a></p>
     </div>
   </article>
   <article id="musim-2022-23" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
@@ -131,9 +156,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="chip">Tanpa trofi besar</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Dengan Ødegaard sebagai kapten serta kedatangan Gabriel Jesus dan Oleksandr Zinchenko, Arsenal memimpin klasemen selama sebagian besar musim dan mengumpulkan 84 poin. Cedera William Saliba di bulan Maret dan beberapa hasil imbang membuat Manchester City menyalip di akhir musim.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">2</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">84</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">26-6-6</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">88:43</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Gabriel Martinelli (15), Martin Ødegaard (15), Bukayo Saka (15) di semua kompetisi · liga: Gabriel Martinelli 15, Martin Ødegaard 15</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2022/23</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Gabriel Jesus dan Oleksandr Zinchenko datang dari Manchester City, dan Martin Ødegaard ditunjuk sebagai kapten. Arsenal memimpin klasemen hampir sepanjang musim, total 248 hari, terlama dalam sejarah liga tanpa akhirnya menjadi juara.</p><p>Cedera William Saliba dan Takehiro Tomiyasu di bulan Maret melemahkan pertahanan. Tiga hasil imbang beruntun pada April dan kekalahan di Etihad membuat Manchester City menyalip.</p><p>Arsenal finis kedua dengan 84 poin dan kembali ke Liga Champions setelah enam tahun. Martinelli, Ødegaard, dan Saka sama-sama mencetak 15 gol di liga, sementara Ethan Nwaneri menjadi pemain termuda dalam sejarah Premier League.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">22 Jan 2023</p><p class="mt-1 font-semibold leading-snug">Arsenal 3–2 Man United</p><p class="t-sm mt-2 text-muted">Gol Eddie Nketiah di menit ke-90 memperlebar jarak di puncak.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">4 Mar 2023</p><p class="mt-1 font-semibold leading-snug">Arsenal 3–2 Bournemouth</p><p class="t-sm mt-2 text-muted">Tertinggal 0–2, Reiss Nelson menjadi penentu di menit ke-97.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">26 Apr 2023</p><p class="mt-1 font-semibold leading-snug">Man City 4–1 Arsenal</p><p class="t-sm mt-2 text-muted">Kekalahan yang membuat City mengambil alih kendali perebutan gelar.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Babak keempat — kalah 0–1 dari Man City</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Babak ketiga — kalah 1–3 dari Brighton</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Eropa: 16 besar, kalah adu penalti dari Sporting CP (agregat 3–3)</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Gabriel Jesus</li><li class="chip">Oleksandr Zinchenko</li><li class="chip">Leandro Trossard</li><li class="chip">Jakub Kiwior</li><li class="chip">Jorginho</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Konstantinos Mavropanos</li><li class="chip">Matteo Guendouzi</li><li class="chip">Bernd Leno</li><li class="chip">Lucas Torreira</li><li class="chip">Héctor Bellerín</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2022%E2%80%9323_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2022/23</a></p>
     </div>
   </article>
   <article id="musim-2023-24" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
@@ -154,9 +204,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="trophy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Community Shield</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Declan Rice datang dengan rekor transfer klub dan Arsenal mengalahkan Manchester City lewat adu penalti di Community Shield. Arsenal mencatat 89 poin dan pertahanan terbaik di liga, tetapi kembali finis kedua dengan selisih dua poin. Di Liga Champions, Arsenal mencapai perempat final untuk pertama kalinya sejak 2010.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">2</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">89</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">28-5-5</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">91:29</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Bukayo Saka (20) di semua kompetisi · liga: Bukayo Saka 16</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2023/24</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Declan Rice datang dengan rekor transfer klub, bersama Kai Havertz, Jurriën Timber, dan David Raya. Timber cedera ACL di laga pertama dan absen hampir sepanjang musim.</p><p>Arsenal menjadi tim pertama di liga Inggris yang memenangkan tiga laga tandang beruntun dengan selisih lima gol atau lebih. Total 91 gol dan hanya 29 kebobolan, serta Saliba bermain di setiap menit liga.</p><p>Perebutan gelar berlangsung hingga hari terakhir. Arsenal mengumpulkan 89 poin, rekor terbaik klub di era Premier League, tetapi tetap finis kedua, dua poin di belakang Manchester City.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">8 Okt 2023</p><p class="mt-1 font-semibold leading-snug">Arsenal 1–0 Man City</p><p class="t-sm mt-2 text-muted">Gol telat Gabriel Martinelli mengakhiri rentetan kekalahan liga dari City.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">11 Feb 2024</p><p class="mt-1 font-semibold leading-snug">West Ham 0–6 Arsenal</p><p class="t-sm mt-2 text-muted">Kemenangan tandang terbesar Arsenal di Premier League.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">23 Apr 2024</p><p class="mt-1 font-semibold leading-snug">Arsenal 5–0 Chelsea</p><p class="t-sm mt-2 text-muted">Kemenangan terbesar sepanjang sejarah atas Chelsea.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Babak ketiga — kalah 0–2 dari Liverpool</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Babak keempat — kalah 1–3 dari West Ham</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Champions: perempat final, kalah agregat 2–3 dari Bayern</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Community Shield</dt><dd class="t-sm text-muted">Juara — imbang 1–1, menang adu penalti 4–1 atas Man City</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Kai Havertz</li><li class="chip">Jurriën Timber</li><li class="chip">Declan Rice</li><li class="chip">David Raya</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Granit Xhaka</li><li class="chip">Pablo Marí</li><li class="chip">Auston Trusty</li><li class="chip">Matt Turner</li><li class="chip">Folarin Balogun</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2023%E2%80%9324_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2023/24</a></p>
     </div>
   </article>
   <article id="musim-2024-25" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
@@ -177,9 +252,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="chip">Tanpa trofi besar</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Banyak cedera di lini depan membuat Arsenal tertinggal dari Liverpool di liga. Di Eropa, Arsenal mengalahkan Real Madrid 3–0 di Emirates dengan dua tendangan bebas Declan Rice, lalu menang lagi di Bernabéu, sebelum terhenti oleh Paris Saint-Germain di semifinal.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">2</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">74</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">20-14-4</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">69:34</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Kai Havertz (15) di semua kompetisi · liga: Kai Havertz 9</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2024/25</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Riccardo Calafiori dan Mikel Merino datang, sementara Raheem Sterling dipinjam dari Chelsea. Cedera Bukayo Saka, Kai Havertz, dan Gabriel Jesus membuat lini serang terus berganti, sampai Merino dimainkan sebagai penyerang tengah.</p><p>Enam kartu merah di liga, terbanyak di antara semua klub, ikut menggerus poin. Arsenal finis kedua untuk musim ketiga berturut-turut dengan 74 poin, di belakang Liverpool.</p><p>Liga Champions menjadi sorotan: Arsenal menyingkirkan Real Madrid dengan agregat 5–1 sebelum kalah dari PSG di semifinal. David Raya berbagi Sarung Tangan Emas dengan 13 clean sheet.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">2 Feb 2025</p><p class="mt-1 font-semibold leading-snug">Arsenal 5–1 Man City</p><p class="t-sm mt-2 text-muted">Kemenangan terbesar Arsenal atas juara bertahan Premier League.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">4 Mar 2025</p><p class="mt-1 font-semibold leading-snug">PSV 1–7 Arsenal</p><p class="t-sm mt-2 text-muted">Tim pertama yang mencetak tujuh gol tandang di babak gugur Liga Champions.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">8 Apr 2025</p><p class="mt-1 font-semibold leading-snug">Arsenal 3–0 Real Madrid</p><p class="t-sm mt-2 text-muted">Dua tendangan bebas Declan Rice di perempat final Liga Champions.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Babak ketiga — kalah adu penalti dari Man United (1–1)</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Semifinal — kalah agregat 0–4 dari Newcastle</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Champions: semifinal, kalah agregat 1–3 dari PSG</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">David Raya</li><li class="chip">Riccardo Calafiori</li><li class="chip">Mikel Merino</li><li class="chip">Neto</li><li class="chip">Raheem Sterling</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Emile Smith Rowe</li><li class="chip">Aaron Ramsdale</li><li class="chip">Eddie Nketiah</li><li class="chip">Reiss Nelson</li><li class="chip">Fábio Vieira</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2024%E2%80%9325_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2024/25</a></p>
     </div>
   </article>
   <article id="musim-2025-26" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
@@ -200,9 +300,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="trophy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Premier League</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Arsenal memuncaki klasemen sejak pekan ketujuh dan finis dengan 85 poin, tujuh di atas Manchester City. Gelar dipastikan pada 19 Mei 2026 ketika City ditahan imbang Bournemouth, sehari setelah Arsenal menang 1–0 atas Burnley; Ødegaard mengangkat trofi setelah menang 2–1 di Selhurst Park. Bola mati menjadi senjata utama, termasuk rekor 19 gol dari sepak pojok. Seminggu kemudian, Arsenal kalah adu penalti 4–3 dari PSG di final Liga Champions di Budapest setelah imbang 1–1.</p>
-      <p class="t-xs mt-4 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://www.arsenal.com/news/arsenal-crowned-202526-premier-league-champions-aOhcw4T06mFw" target="_blank" rel="noopener">Arsenal.com</a>, <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://www.uefa.com/uefachampionsleague/news/02a5-20c02e59f219-15e92acdc717-1000/" target="_blank" rel="noopener">UEFA.com</a></p>
+      
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">1</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">85</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">26-7-5</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">71:27</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Viktor Gyökeres (21) di semua kompetisi · liga: Viktor Gyökeres 14</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2025/26</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Arsenal berbelanja besar: Viktor Gyökeres, Martín Zubimendi, Eberechi Eze, Noni Madueke, dan Piero Hincapié. Gyökeres menjadi pencetak gol terbanyak dengan 21 gol di semua kompetisi.</p><p>Arsenal memuncaki klasemen sejak pekan ketujuh dan dipastikan juara pada 19 Mei 2026 setelah Manchester City ditahan Bournemouth. Tim mengumpulkan 85 poin, tidak kebobolan penalti, tidak menerima kartu merah, dan David Raya menyamai rekor klub dengan 19 clean sheet.</p><p>Arsenal juga menjadi tim pertama yang bermain 100 musim beruntun di kasta teratas Inggris. Peluang treble hilang setelah kekalahan di final Piala Liga dan final Liga Champions, tetapi puasa gelar liga selama 22 tahun akhirnya berakhir.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">23 Nov 2025</p><p class="mt-1 font-semibold leading-snug">Arsenal 4–1 Tottenham</p><p class="t-sm mt-2 text-muted">Eberechi Eze mencetak hat-trick pertama dalam kariernya.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">24 Mei 2026</p><p class="mt-1 font-semibold leading-snug">Crystal Palace 1–2 Arsenal</p><p class="t-sm mt-2 text-muted">Ødegaard mengangkat trofi Premier League, gelar juara Inggris ke-14.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">30 Mei 2026</p><p class="mt-1 font-semibold leading-snug">PSG 1–1 Arsenal (pen 4–3)</p><p class="t-sm mt-2 text-muted">Final Liga Champions di Budapest. Havertz mencetak gol, tetapi Arsenal kalah adu penalti.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Perempat final — kalah 1–2 dari Southampton</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Final — kalah 0–2 dari Man City</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Champions: final, imbang 1–1, kalah adu penalti 3–4 dari PSG</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Viktor Gyökeres</li><li class="chip">Eberechi Eze</li><li class="chip">Martín Zubimendi</li><li class="chip">Noni Madueke</li><li class="chip">Piero Hincapié</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Jakub Kiwior</li><li class="chip">Oleksandr Zinchenko</li><li class="chip">Reiss Nelson</li><li class="chip">Fábio Vieira</li><li class="chip">Albert Sambi Lokonga</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2025%E2%80%9326_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2025/26</a>, <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://www.arsenal.com/news/arsenal-crowned-202526-premier-league-champions-aOhcw4T06mFw" target="_blank" rel="noopener">Arsenal.com</a>, <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://www.uefa.com/uefachampionsleague/news/02a5-20c02e59f219-15e92acdc717-1000/" target="_blank" rel="noopener">UEFA.com</a></p>
     </div>
   </article>
   <article id="musim-2026-27" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
@@ -219,13 +344,38 @@
         <span class="chip border-gunner text-gunner">Sedang berjalan</span>
       </div>
       <h2 data-scramble class="font-display t-xl mt-2 font-medium">Juara bertahan</h2>
-      <p class="t-sm mt-2 font-semibold text-muted">Musim berjalan · puncak klasemen (per 7 Nov 2026)</p>
+      <p class="t-sm mt-2 font-semibold text-muted">Musim berjalan · puncak klasemen (per 30 Nov 2026)</p>
       <div class="mt-4 flex flex-wrap gap-2">
-        <span class="chip">Tanpa trofi besar</span>
+        <span class="trophy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Community Shield</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Arsenal membuka musim sebagai juara bertahan dengan menjamu Coventry City. Hingga awal November, Arsenal memimpin klasemen dengan 24 poin dari sembilan laga, termasuk kemenangan 1–0 di Anfield. Satu catatan pahit: tersingkir dari Piala Liga oleh tim divisi empat, Fleetwood Town. Musim ini juga menandai 140 tahun berdirinya klub dan 20 tahun di Emirates.</p>
-      <p class="t-xs mt-4 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://www.arsenal.com/news/the-inspiration-and-features-behind-our-202627-home-kit-a84jJ7T0sFDo" target="_blank" rel="noopener">Arsenal.com — kit 2026/27</a>, <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://matchscan.co/en/database/premier-league/arsenal" target="_blank" rel="noopener">Matchscan — klasemen</a>, <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://www.nbcsports.com/soccer/premier-league/arsenal" target="_blank" rel="noopener">NBC Sports</a></p>
+      
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi saat ini</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">1</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">29</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">9-2-1</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">19:9</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Kai Havertz (5), Martin Ødegaard (5) di semua kompetisi · liga: Kai Havertz 4 · data per 30 November 2026</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2026/27</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Sebagai juara bertahan, Arsenal mempermanenkan Piero Hincapié lalu merekrut Illan Meslier, Christos Tzolis, Bruno Guimarães, dan Ezri Konsa. Gabriel Martinelli, Gabriel Jesus, dan Leandro Trossard pergi. Musim ini menandai 140 tahun berdirinya klub, 20 tahun di Emirates, dan musim ke-101 beruntun di kasta teratas.</p><p>Musim dibuka dengan Community Shield ke-18 lewat kemenangan 3–0 atas Manchester City, dengan Tzolis mencatat dua assist pada debutnya.</p><p>Hingga 30 November 2026, Arsenal memimpin Premier League dengan 29 poin dari 12 laga (9 menang, 2 imbang, 1 kalah), enam poin di atas Manchester City. Satu-satunya kekalahan liga terjadi di kandang Brighton pada September.</p><p>Catatan pahit datang dari Piala Liga, ketika Arsenal tersingkir dari Fleetwood Town lewat adu penalti. Di Liga Champions, Arsenal belum terkalahkan di fase liga. Laga berikutnya adalah tandang ke Brentford pada 2 Desember.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">16 Agu 2026</p><p class="mt-1 font-semibold leading-snug">Arsenal 3–0 Man City</p><p class="t-sm mt-2 text-muted">Community Shield ke-18. Calafiori mencetak gol pada detik ke-23, tercepat dalam sejarah laga ini.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">27 Okt 2026</p><p class="mt-1 font-semibold leading-snug">Fleetwood 1–1 Arsenal (pen 5–3)</p><p class="t-sm mt-2 text-muted">Tersingkir dari Piala Liga oleh tim divisi empat.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">29 Nov 2026</p><p class="mt-1 font-semibold leading-snug">Arsenal 2–2 Man City</p><p class="t-sm mt-2 text-muted">Dua kali tertinggal, gol telat Jurriën Timber menyelamatkan satu poin dan menjaga jarak enam poin.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Belum bermain (babak ketiga pada Januari)</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Babak keempat — imbang 1–1, kalah adu penalti dari Fleetwood Town</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Champions: fase liga berjalan, peringkat 7 setelah lima laga</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Community Shield</dt><dd class="t-sm text-muted">Juara — menang 3–0 atas Man City</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Piero Hincapié</li><li class="chip">Illan Meslier</li><li class="chip">Christos Tzolis</li><li class="chip">Bruno Guimarães</li><li class="chip">Ezri Konsa</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Gabriel Martinelli</li><li class="chip">Leandro Trossard</li><li class="chip">Jakub Kiwior</li><li class="chip">Gabriel Jesus</li><li class="chip">Fábio Vieira</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2026%E2%80%9327_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2026/27</a>, <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://www.arsenal.com/news/the-inspiration-and-features-behind-our-202627-home-kit-a84jJ7T0sFDo" target="_blank" rel="noopener">Arsenal.com — kit 2026/27</a>, <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://matchscan.co/en/database/premier-league/arsenal" target="_blank" rel="noopener">Matchscan — klasemen</a>, <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://www.nbcsports.com/soccer/premier-league/arsenal" target="_blank" rel="noopener">NBC Sports</a></p>
     </div>
   </article>
   <p class="t-xs border-t border-line pt-6 text-muted">Foto jersey kandang resmi tiap musim bersumber dari <a class="underline underline-offset-2 hover:text-ink" href="https://www.footballkitarchive.com/arsenal-fc-kits-t9/" target="_blank" rel="noopener">Football Kit Archive</a>. Lambang dan desain jersey adalah merek dagang Arsenal FC dan pabrikannya.</p>

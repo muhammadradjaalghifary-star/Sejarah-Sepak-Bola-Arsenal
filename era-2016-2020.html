@@ -27,7 +27,7 @@
       <a class="navlink" href="index.html">Beranda</a><a class="navlink" href="asal-usul.html">Asal Usul</a><a class="navlink" href="stadion.html">Stadion</a>
       <div class="relative">
         <button id="eraBtn" class="navlink inline-flex items-center gap-1 text-ink font-semibold" aria-expanded="false" aria-controls="eraMenu">Sejarah per Era <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-        <div id="eraMenu" hidden class="absolute right-0 top-full mt-2 w-80 rounded-xl border border-line bg-paper p-2 shadow-[0_12px_40px_-12px_rgba(22,24,29,.25)]"><a href="era-2000-2005.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2">
+        <div id="eraMenu" data-open="false" inert class="drop absolute right-0 top-full mt-2 w-80 rounded-xl border border-line bg-paper p-2 shadow-[0_12px_40px_-12px_rgba(22,24,29,.25)]"><a href="era-2000-2005.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2">
       <span class="t-sm font-semibold">2000–2005</span><span class="t-xs text-muted">Era Emas Wenger</span></a><a href="era-2006-2010.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2">
       <span class="t-sm font-semibold">2006–2010</span><span class="t-xs text-muted">Rumah Baru, Tim Muda</span></a><a href="era-2011-2015.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2">
       <span class="t-sm font-semibold">2011–2015</span><span class="t-xs text-muted">Menghapus Puasa Gelar</span></a><a href="era-2016-2020.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2" aria-current="page">
@@ -36,13 +36,13 @@
       </div>
     </nav>
     <button id="menuBtn" class="grid h-11 w-11 place-items-center rounded-full bg-paper2 transition-colors hover:bg-line lg:hidden" aria-expanded="false" aria-controls="mobileMenu" aria-label="Buka menu">
-      <svg id="iconOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <svg id="iconClose" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
     <span class="pointer-events-none absolute inset-0 overflow-hidden rounded-full" aria-hidden="true"><span class="progress absolute inset-x-6 bottom-0 block h-[2px] rounded-full bg-gunner"></span></span>
   </div>
 </header>
-  <div id="mobileMenu" hidden class="menu-panel nav-sheet fixed inset-x-3 top-[76px] z-[45] max-h-[calc(100dvh-88px)] overflow-y-auto rounded-3xl sm:inset-x-5 lg:hidden">
+  <div id="menuScrim" class="menu-scrim fixed inset-0 z-[44] lg:hidden" aria-hidden="true"></div>
+  <div id="mobileMenu" data-open="false" inert class="menu-panel nav-sheet fixed inset-x-3 top-[76px] z-[45] max-h-[calc(100dvh-88px)] overflow-y-auto rounded-3xl sm:inset-x-5 lg:hidden">
     <div class="px-5 pb-6 pt-2">
       <nav aria-label="Navigasi HP">
         <a href="index.html" class="block border-b border-line py-4 font-display t-xl">Beranda</a><a href="asal-usul.html" class="block border-b border-line py-4 font-display t-xl">Asal Usul</a><a href="stadion.html" class="block border-b border-line py-4 font-display t-xl">Stadion</a>
@@ -106,9 +106,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="trophy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Piala FA</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Untuk pertama kalinya di era Wenger, Arsenal finis di luar empat besar, mengakhiri rentetan 20 musim beruntun finis di empat besar. Perubahan ke formasi tiga bek di akhir musim menyelamatkan cerita: Arsenal mengalahkan juara liga Chelsea 2–1 di final Piala FA lewat Sánchez dan Ramsey.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">5</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">75</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">23-6-9</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">77:44</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Alexis Sánchez (30) di semua kompetisi · liga: Alexis Sánchez 24</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2016/17</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Granit Xhaka, Shkodran Mustafi, dan Lucas Pérez didatangkan. Alexis Sánchez dimainkan sebagai penyerang tengah dan mencetak 30 gol di semua kompetisi.</p><p>Musim berubah buruk setelah kekalahan 2–10 dari Bayern. Wenger beralih ke formasi tiga bek di akhir musim, tetapi Arsenal finis kelima dengan 75 poin, pertama kalinya di luar empat besar dalam era Wenger.</p><p>Piala FA menjadi pelipur lara: Arsenal meraih gelar ke-13 yang menjadi rekor, dan Wenger menjadi manajer tersukses dalam sejarah kompetisi itu dengan tujuh gelar.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">7 Mar 2017</p><p class="mt-1 font-semibold leading-snug">Arsenal 1–5 Bayern</p><p class="t-sm mt-2 text-muted">Agregat 2–10, kekalahan dua leg terberat dalam sejarah Eropa klub.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">23 Apr 2017</p><p class="mt-1 font-semibold leading-snug">Arsenal 2–1 Man City</p><p class="t-sm mt-2 text-muted">Semifinal Piala FA dimenangkan lewat perpanjangan waktu.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">27 Mei 2017</p><p class="mt-1 font-semibold leading-snug">Arsenal 2–1 Chelsea</p><p class="t-sm mt-2 text-muted">Final Piala FA. Gol Alexis dan Ramsey mengalahkan sang juara liga.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Juara — menang 2–1 atas Chelsea di final</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Perempat final — kalah 0–2 dari Southampton</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Champions: 16 besar, kalah agregat 2–10 dari Bayern</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Granit Xhaka</li><li class="chip">Takuma Asano</li><li class="chip">Rob Holding</li><li class="chip">Lucas Pérez</li><li class="chip">Shkodran Mustafi</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Mikel Arteta</li><li class="chip">Mathieu Flamini</li><li class="chip">Tomáš Rosický</li><li class="chip">Isaac Hayden</li><li class="chip">Wellington Silva</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2016%E2%80%9317_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2016/17</a></p>
     </div>
   </article>
   <article id="musim-2017-18" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
@@ -129,9 +154,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="trophy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Community Shield</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Musim dimulai dengan kemenangan adu penalti atas Chelsea di Community Shield. Arsenal kalah 3–0 dari Manchester City di final Piala Liga dan tersingkir di semifinal Liga Europa. Pada April 2018, Wenger mengumumkan akan pergi di akhir musim, menutup hampir 22 tahun dengan tiga gelar liga dan tujuh Piala FA.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">6</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">63</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">19-6-13</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">74:51</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Alexandre Lacazette (17) di semua kompetisi · liga: Alexandre Lacazette 14</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2017/18</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Alexandre Lacazette memecahkan rekor transfer klub, dan pada Januari Arsenal menukar Alexis Sánchez dengan Henrikh Mkhitaryan serta merekrut Pierre-Emerick Aubameyang. Untuk pertama kalinya Arsenal bermain di Liga Eropa.</p><p>Performa tandang sangat buruk: hanya empat kemenangan dan 11 kekalahan. Arsenal finis keenam dengan 63 poin, dan kalah 0–3 dari Manchester City di final Piala Liga.</p><p>Pada 20 April 2018, Arsène Wenger mengumumkan akan mundur di akhir musim. Ia meninggalkan klub dengan tiga gelar liga, tujuh Piala FA, dan warisan The Invincibles.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">11 Agu 2017</p><p class="mt-1 font-semibold leading-snug">Arsenal 4–3 Leicester</p><p class="t-sm mt-2 text-muted">Laga pembuka musim dan debut gemilang Alexandre Lacazette.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">6 Mei 2018</p><p class="mt-1 font-semibold leading-snug">Arsenal 5–0 Burnley</p><p class="t-sm mt-2 text-muted">Laga kandang terakhir Wenger, diwarnai upacara perpisahan.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">13 Mei 2018</p><p class="mt-1 font-semibold leading-snug">Huddersfield 0–1 Arsenal</p><p class="t-sm mt-2 text-muted">Laga terakhir Wenger setelah hampir 22 tahun memimpin klub.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Babak ketiga — kalah 2–4 dari Nottingham Forest</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Final — kalah 0–3 dari Man City</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Eropa: semifinal, kalah agregat 1–2 dari Atlético Madrid</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Community Shield</dt><dd class="t-sm text-muted">Juara — imbang 1–1, menang adu penalti 4–1 atas Chelsea</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Sead Kolašinac</li><li class="chip">Alexandre Lacazette</li><li class="chip">Konstantinos Mavropanos</li><li class="chip">Henrikh Mkhitaryan</li><li class="chip">Pierre-Emerick Aubameyang</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Alex Oxlade-Chamberlain</li><li class="chip">Theo Walcott</li><li class="chip">Olivier Giroud</li><li class="chip">Alexis Sánchez</li><li class="chip">Wojciech Szczęsny</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2017%E2%80%9318_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2017/18</a></p>
     </div>
   </article>
   <article id="musim-2018-19" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
@@ -152,9 +202,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="chip">Tanpa trofi besar</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Unai Emery menggantikan Wenger dan membawa Arsenal tak terkalahkan dalam 22 laga di semua kompetisi. Duet Pierre-Emerick Aubameyang dan Alexandre Lacazette produktif, tetapi Arsenal finis kelima dan kalah 4–1 dari Chelsea di final Liga Europa di Baku.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">5</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">70</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">21-7-10</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">73:51</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Pierre-Emerick Aubameyang (31) di semua kompetisi · liga: Pierre-Emerick Aubameyang 22</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2018/19</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Unai Emery menggantikan Wenger, dan Bernd Leno, Lucas Torreira, Sokratis, serta Matteo Guendouzi datang. Arsenal sempat tidak terkalahkan dalam 22 laga di semua kompetisi.</p><p>Cedera ACL Rob Holding dan Héctor Bellerín melemahkan lini belakang. Arsenal kehilangan peluang empat besar di pekan-pekan terakhir dan finis kelima, satu poin di belakang Tottenham.</p><p>Aubameyang berbagi Sepatu Emas Premier League dengan 22 gol. Di final Liga Eropa, Arsenal kalah telak dari Chelsea, dan Mkhitaryan tidak ikut ke Baku karena alasan keamanan.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">2 Des 2018</p><p class="mt-1 font-semibold leading-snug">Arsenal 4–2 Tottenham</p><p class="t-sm mt-2 text-muted">Bangkit dari ketertinggalan saat jeda dalam derbi London utara.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">9 Mei 2019</p><p class="mt-1 font-semibold leading-snug">Valencia 2–4 Arsenal</p><p class="t-sm mt-2 text-muted">Hat-trick Aubameyang membawa Arsenal ke final Liga Eropa.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">29 Mei 2019</p><p class="mt-1 font-semibold leading-snug">Chelsea 4–1 Arsenal</p><p class="t-sm mt-2 text-muted">Final Liga Eropa di Baku berakhir dengan kekalahan.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Babak keempat — kalah 1–3 dari Man United</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Perempat final — kalah 0–2 dari Tottenham</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Eropa: final, kalah 1–4 dari Chelsea</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Stephan Lichtsteiner</li><li class="chip">Bernd Leno</li><li class="chip">Sokratis Papastathopoulos</li><li class="chip">Lucas Torreira</li><li class="chip">Matteo Guendouzi</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Santi Cazorla</li><li class="chip">Per Mertesacker</li><li class="chip">Jack Wilshere</li><li class="chip">Jeff Reine-Adélaïde</li><li class="chip">Chuba Akpom</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2018%E2%80%9319_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2018/19</a></p>
     </div>
   </article>
   <article id="musim-2019-20" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
@@ -175,9 +250,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="trophy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Piala FA</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Emery diberhentikan pada November 2019 dan Mikel Arteta ditunjuk pada Desember. Setelah kompetisi terhenti karena pandemi, Arsenal mengalahkan Manchester City dan Chelsea di Wembley yang kosong — dua gol Aubameyang di final — untuk gelar Piala FA ke-14, rekor di Inggris.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">8</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">56</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">14-14-10</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">56:48</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Pierre-Emerick Aubameyang (29) di semua kompetisi · liga: Pierre-Emerick Aubameyang 22</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2019/20</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Nicolas Pépé menjadi rekrutan termahal klub, dan Gabriel Martinelli muncul sebagai talenta muda. Namun hasil buruk membuat Emery dipecat pada November 2019, dan Freddie Ljungberg sempat menjadi pelatih sementara.</p><p>Mikel Arteta resmi menjadi pelatih kepala pada 20 Desember 2019. Pandemi COVID-19 menghentikan kompetisi sejak Maret, setelah Arteta menjadi salah satu orang pertama di Premier League yang dinyatakan positif.</p><p>Arsenal finis kedelapan, tetapi Arteta langsung memberikan trofi: Piala FA ke-14, rekor terbanyak, setelah mengalahkan Manchester City dan Chelsea.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">30 Okt 2019</p><p class="mt-1 font-semibold leading-snug">Liverpool 5–5 Arsenal</p><p class="t-sm mt-2 text-muted">Piala Liga. Laga gila yang diakhiri adu penalti.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">18 Jul 2020</p><p class="mt-1 font-semibold leading-snug">Arsenal 2–0 Man City</p><p class="t-sm mt-2 text-muted">Semifinal Piala FA. Dua gol Aubameyang di Wembley.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">1 Agu 2020</p><p class="mt-1 font-semibold leading-snug">Arsenal 2–1 Chelsea</p><p class="t-sm mt-2 text-muted">Final Piala FA tanpa penonton. Aubameyang kembali mencetak dua gol.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Juara — menang 2–1 atas Chelsea di final</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Babak keempat — imbang 5–5, kalah adu penalti dari Liverpool</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Eropa: 32 besar, tersingkir gol tandang dari Olympiacos</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Gabriel Martinelli</li><li class="chip">Nicolas Pépé</li><li class="chip">Dani Ceballos</li><li class="chip">Kieran Tierney</li><li class="chip">David Luiz</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Aaron Ramsey</li><li class="chip">Danny Welbeck</li><li class="chip">Laurent Koscielny</li><li class="chip">Alex Iwobi</li><li class="chip">Nacho Monreal</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2019%E2%80%9320_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2019/20</a></p>
     </div>
   </article>
   <article id="musim-2020-21" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
@@ -198,9 +298,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="trophy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Community Shield</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Arsenal mengalahkan Liverpool lewat adu penalti di Community Shield. Hasil liga naik-turun, dan Arsenal tersingkir dari semifinal Liga Europa oleh Villarreal — pertama kalinya dalam 25 tahun tanpa kompetisi Eropa di musim berikutnya. Di sisi lain, Bukayo Saka dan Emile Smith Rowe muncul sebagai pilar masa depan.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">8</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">61</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">18-7-13</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">55:39</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Alexandre Lacazette (17) di semua kompetisi · liga: Alexandre Lacazette 13</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2020/21</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Gabriel Magalhães dan Thomas Partey menambah kekuatan, tetapi Arsenal sempat jatuh ke peringkat 15 pada Desember. Arteta membenahi tim dengan memberi kepercayaan pada pemain muda seperti Bukayo Saka dan Emile Smith Rowe.</p><p>Pada April 2021, Arsenal termasuk klub yang mengumumkan bergabung dengan Liga Super Eropa, lalu mundur dua hari kemudian setelah protes besar suporter.</p><p>Arsenal finis kedelapan dan tersingkir dari Villarreal di semifinal Liga Eropa, sehingga gagal tampil di kompetisi Eropa untuk pertama kalinya sejak 1995.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">29 Agu 2020</p><p class="mt-1 font-semibold leading-snug">Arsenal 1–1 Liverpool (pen 5–4)</p><p class="t-sm mt-2 text-muted">Community Shield, satu-satunya trofi musim itu.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">1 Nov 2020</p><p class="mt-1 font-semibold leading-snug">Man United 0–1 Arsenal</p><p class="t-sm mt-2 text-muted">Kemenangan tandang pertama di Old Trafford sejak 2006.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">14 Mar 2021</p><p class="mt-1 font-semibold leading-snug">Arsenal 2–1 Tottenham</p><p class="t-sm mt-2 text-muted">Kemenangan derbi meski Aubameyang dicadangkan karena masalah disiplin.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Babak keempat — kalah 0–1 dari Southampton</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Perempat final — kalah 1–4 dari Man City</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Eropa: semifinal, kalah agregat 1–2 dari Villarreal</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Community Shield</dt><dd class="t-sm text-muted">Juara — imbang 1–1, menang adu penalti 5–4 atas Liverpool</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Gabriel</li><li class="chip">Thomas Partey</li><li class="chip">Willian</li><li class="chip">Dani Ceballos</li><li class="chip">Pablo Marí</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Emiliano Martínez</li><li class="chip">Henrikh Mkhitaryan</li><li class="chip">Mesut Özil</li><li class="chip">Sokratis</li><li class="chip">Shkodran Mustafi</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2020%E2%80%9321_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2020/21</a></p>
     </div>
   </article>
   <p class="t-xs border-t border-line pt-6 text-muted">Foto jersey kandang resmi tiap musim bersumber dari <a class="underline underline-offset-2 hover:text-ink" href="https://www.footballkitarchive.com/arsenal-fc-kits-t9/" target="_blank" rel="noopener">Football Kit Archive</a>. Lambang dan desain jersey adalah merek dagang Arsenal FC dan pabrikannya.</p>

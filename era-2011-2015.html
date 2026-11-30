@@ -27,7 +27,7 @@
       <a class="navlink" href="index.html">Beranda</a><a class="navlink" href="asal-usul.html">Asal Usul</a><a class="navlink" href="stadion.html">Stadion</a>
       <div class="relative">
         <button id="eraBtn" class="navlink inline-flex items-center gap-1 text-ink font-semibold" aria-expanded="false" aria-controls="eraMenu">Sejarah per Era <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-        <div id="eraMenu" hidden class="absolute right-0 top-full mt-2 w-80 rounded-xl border border-line bg-paper p-2 shadow-[0_12px_40px_-12px_rgba(22,24,29,.25)]"><a href="era-2000-2005.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2">
+        <div id="eraMenu" data-open="false" inert class="drop absolute right-0 top-full mt-2 w-80 rounded-xl border border-line bg-paper p-2 shadow-[0_12px_40px_-12px_rgba(22,24,29,.25)]"><a href="era-2000-2005.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2">
       <span class="t-sm font-semibold">2000–2005</span><span class="t-xs text-muted">Era Emas Wenger</span></a><a href="era-2006-2010.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2">
       <span class="t-sm font-semibold">2006–2010</span><span class="t-xs text-muted">Rumah Baru, Tim Muda</span></a><a href="era-2011-2015.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2" aria-current="page">
       <span class="t-sm font-semibold">2011–2015</span><span class="t-xs text-muted">Menghapus Puasa Gelar</span></a><a href="era-2016-2020.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2">
@@ -36,13 +36,13 @@
       </div>
     </nav>
     <button id="menuBtn" class="grid h-11 w-11 place-items-center rounded-full bg-paper2 transition-colors hover:bg-line lg:hidden" aria-expanded="false" aria-controls="mobileMenu" aria-label="Buka menu">
-      <svg id="iconOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <svg id="iconClose" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
     <span class="pointer-events-none absolute inset-0 overflow-hidden rounded-full" aria-hidden="true"><span class="progress absolute inset-x-6 bottom-0 block h-[2px] rounded-full bg-gunner"></span></span>
   </div>
 </header>
-  <div id="mobileMenu" hidden class="menu-panel nav-sheet fixed inset-x-3 top-[76px] z-[45] max-h-[calc(100dvh-88px)] overflow-y-auto rounded-3xl sm:inset-x-5 lg:hidden">
+  <div id="menuScrim" class="menu-scrim fixed inset-0 z-[44] lg:hidden" aria-hidden="true"></div>
+  <div id="mobileMenu" data-open="false" inert class="menu-panel nav-sheet fixed inset-x-3 top-[76px] z-[45] max-h-[calc(100dvh-88px)] overflow-y-auto rounded-3xl sm:inset-x-5 lg:hidden">
     <div class="px-5 pb-6 pt-2">
       <nav aria-label="Navigasi HP">
         <a href="index.html" class="block border-b border-line py-4 font-display t-xl">Beranda</a><a href="asal-usul.html" class="block border-b border-line py-4 font-display t-xl">Asal Usul</a><a href="stadion.html" class="block border-b border-line py-4 font-display t-xl">Stadion</a>
@@ -106,9 +106,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="chip">Tanpa trofi besar</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Fàbregas dan Samir Nasri pergi, dan Arsenal kalah 8–2 di Old Trafford pada Agustus. Proses bangkitnya bertumpu pada Robin van Persie yang mencetak 30 gol liga. Pada Desember 2011, patung Herbert Chapman, Tony Adams, dan Thierry Henry diresmikan di Emirates; sebulan kemudian Henry kembali dengan status pinjaman dan mencetak gol kemenangan di Piala FA.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">3</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">70</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">21-7-10</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">74:49</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Robin van Persie (37) di semua kompetisi · liga: Robin van Persie 30</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2011/12</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Musim ulang tahun ke-125 dimulai dengan krisis. Fàbregas kembali ke Barcelona, Nasri dan Clichy pindah ke Manchester City, dan Arsenal kalah 8–2 di Old Trafford. Pada hari terakhir bursa transfer, Wenger merekrut Per Mertesacker, Mikel Arteta, dan beberapa pemain lain.</p><p>Robin van Persie, kapten baru, menjalani musim terbaiknya dengan 30 gol liga dan 37 gol di semua kompetisi. Thierry Henry juga sempat kembali dengan status pinjaman dan mencetak gol kemenangan melawan Leeds di Piala FA.</p><p>Arsenal nyaris membalikkan kekalahan 0–4 dari AC Milan dengan menang 3–0 di leg kedua. Di liga, tim bangkit dari awal yang buruk dan finis ketiga dengan 70 poin.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">28 Agu 2011</p><p class="mt-1 font-semibold leading-snug">Man United 8–2 Arsenal</p><p class="t-sm mt-2 text-muted">Kekalahan terberat Arsenal di era Premier League.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">26 Feb 2012</p><p class="mt-1 font-semibold leading-snug">Arsenal 5–2 Tottenham</p><p class="t-sm mt-2 text-muted">Bangkit dari 0–2 dalam derbi untuk merebut kembali peluang empat besar.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">13 Mei 2012</p><p class="mt-1 font-semibold leading-snug">West Brom 2–3 Arsenal</p><p class="t-sm mt-2 text-muted">Kemenangan di hari terakhir memastikan peringkat ketiga.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Babak kelima — kalah 0–2 dari Sunderland</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Perempat final — kalah 0–1 dari Man City</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Champions: 16 besar, kalah agregat 3–4 dari AC Milan</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Gervinho</li><li class="chip">Alex Oxlade-Chamberlain</li><li class="chip">Per Mertesacker</li><li class="chip">Mikel Arteta</li><li class="chip">André Santos</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Cesc Fàbregas</li><li class="chip">Samir Nasri</li><li class="chip">Gaël Clichy</li><li class="chip">Emmanuel Eboué</li><li class="chip">Armand Traoré</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2011%E2%80%9312_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2011/12</a></p>
     </div>
   </article>
   <article id="musim-2012-13" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
@@ -129,9 +154,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="chip">Tanpa trofi besar</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Van Persie pindah ke Manchester United, sementara Santi Cazorla, Lukas Podolski, dan Olivier Giroud datang. Arsenal sempat tertinggal jauh, tetapi rentetan hasil positif di akhir musim membuat mereka merebut posisi empat dari Tottenham di hari terakhir.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">4</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">73</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">21-10-7</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">72:37</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Theo Walcott (21) di semua kompetisi · liga: Theo Walcott 14</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2012/13</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Robin van Persie pindah ke Manchester United dan Alex Song ke Barcelona. Santi Cazorla, Lukas Podolski, dan Olivier Giroud didatangkan, dengan Cazorla segera menjadi favorit suporter.</p><p>Tersingkir dari Bradford City, tim divisi empat, di Piala Liga menjadi salah satu titik terendah musim itu. Theo Walcott tampil sebagai pencetak gol terbanyak dengan 21 gol.</p><p>Arsenal kembali menunjukkan karakter di akhir musim: tidak terkalahkan dalam sepuluh laga terakhir dan mengamankan tiket Liga Champions di hari terakhir, tepat di atas Tottenham.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">30 Okt 2012</p><p class="mt-1 font-semibold leading-snug">Reading 5–7 Arsenal</p><p class="t-sm mt-2 text-muted">Piala Liga. Arsenal bangkit dari ketertinggalan 0–4.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">13 Mar 2013</p><p class="mt-1 font-semibold leading-snug">Bayern 0–2 Arsenal</p><p class="t-sm mt-2 text-muted">Menang di Allianz Arena, tetapi tetap tersingkir karena gol tandang.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">19 Mei 2013</p><p class="mt-1 font-semibold leading-snug">Newcastle 0–1 Arsenal</p><p class="t-sm mt-2 text-muted">Gol Koscielny memastikan peringkat empat di hari terakhir.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Babak kelima — kalah 0–1 dari Blackburn</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Perempat final — kalah adu penalti dari Bradford (1–1)</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Champions: 16 besar, tersingkir gol tandang dari Bayern (agregat 3–3)</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Lukas Podolski</li><li class="chip">Olivier Giroud</li><li class="chip">Santi Cazorla</li><li class="chip">Nacho Monreal</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Robin van Persie</li><li class="chip">Alex Song</li><li class="chip">Carlos Vela</li><li class="chip">Kyle Bartley</li><li class="chip">Oğuzhan Özyakup</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2012%E2%80%9313_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2012/13</a></p>
     </div>
   </article>
   <article id="musim-2013-14" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
@@ -152,9 +202,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="trophy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Piala FA</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Mesut Özil didatangkan dari Real Madrid dengan rekor transfer klub saat itu. Di final Piala FA, Arsenal tertinggal 0–2 dari Hull City dalam delapan menit pertama, lalu bangkit lewat Cazorla, Koscielny, dan gol Aaron Ramsey di babak tambahan. Trofi pertama sejak 2005 akhirnya datang.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">4</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">79</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">24-7-7</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">68:41</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Olivier Giroud (22) di semua kompetisi · liga: Olivier Giroud 16</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2013/14</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Pada hari terakhir bursa transfer, Arsenal memecahkan rekor klub dengan merekrut Mesut Özil dari Real Madrid. Bersama Aaron Ramsey yang tampil luar biasa, Arsenal memimpin klasemen selama 128 hari.</p><p>Kekalahan telak di kandang tim besar, yaitu Manchester City, Liverpool, dan Chelsea, mengakhiri peluang gelar. Arsenal tetap finis keempat dengan 79 poin, dan Olivier Giroud mencetak 22 gol.</p><p>Final Piala FA di Wembley menjadi momen emosional: Arsenal bangkit dari 0–2 dan mengakhiri puasa trofi selama sembilan tahun.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">17 Agu 2013</p><p class="mt-1 font-semibold leading-snug">Arsenal 1–3 Aston Villa</p><p class="t-sm mt-2 text-muted">Kekalahan di laga pembuka memicu kemarahan suporter soal minimnya transfer.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">22 Mar 2014</p><p class="mt-1 font-semibold leading-snug">Chelsea 6–0 Arsenal</p><p class="t-sm mt-2 text-muted">Laga ke-1.000 Wenger sebagai manajer Arsenal berakhir pahit.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">17 Mei 2014</p><p class="mt-1 font-semibold leading-snug">Arsenal 3–2 Hull City</p><p class="t-sm mt-2 text-muted">Tertinggal 0–2, Arsenal menang lewat gol Cazorla, Koscielny, dan Ramsey di perpanjangan waktu.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Juara — menang 3–2 atas Hull City setelah perpanjangan waktu</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Babak keempat — kalah 0–2 dari Chelsea</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Champions: 16 besar, kalah agregat 1–3 dari Bayern</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Yaya Sanogo</li><li class="chip">Mathieu Flamini</li><li class="chip">Mesut Özil</li><li class="chip">Emiliano Viviano</li><li class="chip">Kim Källström</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Gervinho</li><li class="chip">Vito Mannone</li><li class="chip">André Santos</li><li class="chip">Sébastien Squillaci</li><li class="chip">Marouane Chamakh</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2013%E2%80%9314_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2013/14</a></p>
     </div>
   </article>
   <article id="musim-2014-15" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
@@ -175,9 +250,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="trophy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Piala FA</span><span class="trophy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Community Shield</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Alexis Sánchez bergabung dan langsung menjadi motor serangan. Arsenal menang 3–0 atas Manchester City di Community Shield dan menutup musim dengan kemenangan 4–0 atas Aston Villa di final Piala FA.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">3</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">75</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">22-9-7</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">71:36</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Alexis Sánchez (25) di semua kompetisi · liga: Alexis Sánchez 16</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2014/15</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Alexis Sánchez datang dari Barcelona dan langsung menjadi pemain terbaik klub dengan 25 gol di musim debutnya. Danny Welbeck, Calum Chambers, dan Mathieu Debuchy juga bergabung.</p><p>Setelah awal yang lambat, Arsenal menjadi salah satu tim terbaik di paruh kedua musim, termasuk delapan kemenangan liga beruntun, dan finis ketiga dengan 75 poin.</p><p>Arsenal mempertahankan Piala FA dengan kemenangan meyakinkan di Wembley, sekaligus menjadi klub tersukses di kompetisi itu dengan 12 gelar.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">10 Agu 2014</p><p class="mt-1 font-semibold leading-snug">Arsenal 3–0 Man City</p><p class="t-sm mt-2 text-muted">Community Shield pertama sejak 2004.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">1 Feb 2015</p><p class="mt-1 font-semibold leading-snug">Arsenal 5–0 Aston Villa</p><p class="t-sm mt-2 text-muted">Kemenangan terbesar musim itu di liga.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">30 Mei 2015</p><p class="mt-1 font-semibold leading-snug">Arsenal 4–0 Aston Villa</p><p class="t-sm mt-2 text-muted">Final Piala FA. Gol Walcott, tendangan jarak jauh Alexis, lalu Mertesacker dan Giroud.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Juara — menang 4–0 atas Aston Villa di final</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Babak ketiga — kalah 1–2 dari Southampton</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Champions: 16 besar, tersingkir gol tandang dari Monaco (agregat 3–3)</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Community Shield</dt><dd class="t-sm text-muted">Juara — menang 3–0 atas Man City</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Alexis Sánchez</li><li class="chip">Mathieu Debuchy</li><li class="chip">David Ospina</li><li class="chip">Calum Chambers</li><li class="chip">Danny Welbeck</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Thomas Vermaelen</li><li class="chip">Łukasz Fabiański</li><li class="chip">Bacary Sagna</li><li class="chip">Lukas Podolski</li><li class="chip">Yaya Sanogo</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2014%E2%80%9315_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2014/15</a></p>
     </div>
   </article>
   <article id="musim-2015-16" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
@@ -198,9 +298,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="trophy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Community Shield</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Petr Čech datang dari Chelsea dan langsung membantu memenangi Community Shield. Arsenal menjadi runner-up — posisi tertinggi sejak 2005 — di musim ketika Leicester City membuat kejutan juara. Özil mencatat 19 assist liga, hanya satu di bawah rekor saat itu.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">2</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">71</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">20-11-7</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">65:36</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Olivier Giroud (24) di semua kompetisi · liga: Olivier Giroud 16</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2015/16</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Petr Čech datang dari Chelsea, dan Mesut Özil mencatat 19 assist di liga, hanya satu di bawah rekor Premier League saat itu. Arsenal memimpin klasemen pada awal Januari.</p><p>Ketika tim-tim besar terpeleset, Leicester City justru melaju. Arsenal goyah di bulan Februari dan Maret, lalu finis kedua dengan 71 poin, posisi tertinggi dalam 11 tahun, tepat di atas Tottenham.</p><p>Musim ditutup dengan perpisahan Mikel Arteta dan Tomáš Rosický. Di Eropa, Arsenal kembali tersingkir di babak 16 besar, kali ini oleh Barcelona.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">4 Okt 2015</p><p class="mt-1 font-semibold leading-snug">Arsenal 3–0 Man United</p><p class="t-sm mt-2 text-muted">Tiga gol dalam 20 menit pertama.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">9 Des 2015</p><p class="mt-1 font-semibold leading-snug">Olympiacos 0–3 Arsenal</p><p class="t-sm mt-2 text-muted">Hat-trick Giroud memastikan lolos dari fase grup.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">14 Feb 2016</p><p class="mt-1 font-semibold leading-snug">Arsenal 2–1 Leicester</p><p class="t-sm mt-2 text-muted">Gol Welbeck di menit akhir memangkas jarak dengan Leicester menjadi dua poin.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Perempat final — kalah 1–2 dari Watford</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Babak keempat — kalah 0–3 dari Sheffield Wednesday</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Champions: 16 besar, kalah agregat 1–5 dari Barcelona</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Community Shield</dt><dd class="t-sm text-muted">Juara — menang 1–0 atas Chelsea</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Petr Čech</li><li class="chip">Mohamed Elneny</li><li class="chip">Jeff Reine-Adélaïde</li><li class="chip">Yassin Fortune</li><li class="chip">Vlad Dragomir</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Lukas Podolski</li><li class="chip">Abou Diaby</li><li class="chip">Ryo Miyaichi</li><li class="chip">Semi Ajayi</li><li class="chip">George Dobson</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2015%E2%80%9316_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2015/16</a></p>
     </div>
   </article>
   <p class="t-xs border-t border-line pt-6 text-muted">Foto jersey kandang resmi tiap musim bersumber dari <a class="underline underline-offset-2 hover:text-ink" href="https://www.footballkitarchive.com/arsenal-fc-kits-t9/" target="_blank" rel="noopener">Football Kit Archive</a>. Lambang dan desain jersey adalah merek dagang Arsenal FC dan pabrikannya.</p>

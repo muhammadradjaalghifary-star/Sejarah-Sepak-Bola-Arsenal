@@ -27,7 +27,7 @@
       <a class="navlink" href="index.html">Beranda</a><a class="navlink" href="asal-usul.html">Asal Usul</a><a class="navlink" href="stadion.html">Stadion</a>
       <div class="relative">
         <button id="eraBtn" class="navlink inline-flex items-center gap-1 text-ink font-semibold" aria-expanded="false" aria-controls="eraMenu">Sejarah per Era <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-        <div id="eraMenu" hidden class="absolute right-0 top-full mt-2 w-80 rounded-xl border border-line bg-paper p-2 shadow-[0_12px_40px_-12px_rgba(22,24,29,.25)]"><a href="era-2000-2005.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2" aria-current="page">
+        <div id="eraMenu" data-open="false" inert class="drop absolute right-0 top-full mt-2 w-80 rounded-xl border border-line bg-paper p-2 shadow-[0_12px_40px_-12px_rgba(22,24,29,.25)]"><a href="era-2000-2005.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2" aria-current="page">
       <span class="t-sm font-semibold">2000–2005</span><span class="t-xs text-muted">Era Emas Wenger</span></a><a href="era-2006-2010.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2">
       <span class="t-sm font-semibold">2006–2010</span><span class="t-xs text-muted">Rumah Baru, Tim Muda</span></a><a href="era-2011-2015.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2">
       <span class="t-sm font-semibold">2011–2015</span><span class="t-xs text-muted">Menghapus Puasa Gelar</span></a><a href="era-2016-2020.html" class="flex items-baseline justify-between gap-6 rounded-md px-3 py-2.5 hover:bg-paper2">
@@ -36,13 +36,13 @@
       </div>
     </nav>
     <button id="menuBtn" class="grid h-11 w-11 place-items-center rounded-full bg-paper2 transition-colors hover:bg-line lg:hidden" aria-expanded="false" aria-controls="mobileMenu" aria-label="Buka menu">
-      <svg id="iconOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <svg id="iconClose" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
     <span class="pointer-events-none absolute inset-0 overflow-hidden rounded-full" aria-hidden="true"><span class="progress absolute inset-x-6 bottom-0 block h-[2px] rounded-full bg-gunner"></span></span>
   </div>
 </header>
-  <div id="mobileMenu" hidden class="menu-panel nav-sheet fixed inset-x-3 top-[76px] z-[45] max-h-[calc(100dvh-88px)] overflow-y-auto rounded-3xl sm:inset-x-5 lg:hidden">
+  <div id="menuScrim" class="menu-scrim fixed inset-0 z-[44] lg:hidden" aria-hidden="true"></div>
+  <div id="mobileMenu" data-open="false" inert class="menu-panel nav-sheet fixed inset-x-3 top-[76px] z-[45] max-h-[calc(100dvh-88px)] overflow-y-auto rounded-3xl sm:inset-x-5 lg:hidden">
     <div class="px-5 pb-6 pt-2">
       <nav aria-label="Navigasi HP">
         <a href="index.html" class="block border-b border-line py-4 font-display t-xl">Beranda</a><a href="asal-usul.html" class="block border-b border-line py-4 font-display t-xl">Asal Usul</a><a href="stadion.html" class="block border-b border-line py-4 font-display t-xl">Stadion</a>
@@ -108,9 +108,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="chip">Tanpa trofi besar</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Arsenal finis di belakang Manchester United dan kalah 2–1 dari Liverpool di final Piala FA lewat dua gol Michael Owen di menit-menit akhir. Di Liga Champions, langkah terhenti di perempat final melawan Valencia karena aturan gol tandang. Musim ini menjadi masa transisi: Robert Pirès semakin matang dan Wenger mulai membangun tim yang kelak menguasai Inggris.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">2</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">70</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">20-10-8</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">63:38</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Thierry Henry (22) di semua kompetisi · liga: Thierry Henry 17</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2000/01</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Arsène Wenger memasuki musim kelima dengan skuad yang baru dibongkar. Marc Overmars dan Emmanuel Petit dijual ke Barcelona, Nigel Winterburn pergi ke West Ham, dan sebagai gantinya datang Robert Pirès, Lauren, Edu, serta Sylvain Wiltord yang memecahkan rekor transfer klub.</p><p>Di liga, Arsenal kembali menjadi pesaing terdekat Manchester United dan finis kedua dengan 70 poin. Musim dibuka dengan masalah disiplin: Patrick Vieira dikartu merah di dua laga pertama dan menerima skorsing lima pertandingan.</p><p>Di Eropa, Arsenal menembus perempat final Piala/Liga Champions untuk pertama kalinya sejak 1972, tetapi tersingkir dari Valencia karena aturan gol tandang. Secara total klub mencetak 99 gol di semua kompetisi, dengan Henry sebagai pencetak gol terbanyak.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">1 Okt 2000</p><p class="mt-1 font-semibold leading-snug">Arsenal 1–0 Man United</p><p class="t-sm mt-2 text-muted">Gol indah Thierry Henry menjadi kekalahan liga pertama sang juara bertahan musim itu.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">25 Feb 2001</p><p class="mt-1 font-semibold leading-snug">Man United 6–1 Arsenal</p><p class="t-sm mt-2 text-muted">Kekalahan terbesar Arsenal di era Premier League saat itu, sekaligus akhir harapan juara.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">12 Mei 2001</p><p class="mt-1 font-semibold leading-snug">Arsenal 1–2 Liverpool</p><p class="t-sm mt-2 text-muted">Final Piala FA di Cardiff. Ljungberg membuka skor, tetapi dua gol akhir Michael Owen membalik keadaan.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Final — kalah 1–2 dari Liverpool</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Babak ketiga — kalah 1–2 dari Ipswich</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Champions: perempat final, kalah gol tandang dari Valencia (agregat 2–2)</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Lauren</li><li class="chip">Robert Pires</li><li class="chip">Edu</li><li class="chip">Sylvain Wiltord</li><li class="chip">Guy Demel</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Marc Overmars</li><li class="chip">Emmanuel Petit</li><li class="chip">Nigel Winterburn</li><li class="chip">Davor Šuker</li><li class="chip">Jay Bothroyd</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2000%E2%80%9301_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2000/01</a></p>
     </div>
   </article>
   <article id="musim-2001-02" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
@@ -131,9 +156,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="trophy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Premier League</span><span class="trophy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Piala FA</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Arsenal memastikan gelar liga dengan kemenangan 1–0 di Old Trafford lewat gol Sylvain Wiltord, dan mencetak gol di setiap laga liga musim itu. Beberapa hari sebelumnya, gol Ray Parlour dan Freddie Ljungberg mengalahkan Chelsea 2–0 di final Piala FA di Cardiff. Kunci prosesnya: lini tengah Patrick Vieira, kecepatan Thierry Henry, dan kedatangan Sol Campbell yang memperkuat pertahanan.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">1</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">87</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">26-9-3</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">79:36</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Thierry Henry (32) di semua kompetisi · liga: Thierry Henry 24</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2001/02</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Musim panas itu Arsenal membuat kejutan besar dengan merekrut Sol Campbell dari rival sekota Tottenham secara gratis. Bersama Giovanni van Bronckhorst dan Junichi Inamoto, Campbell melengkapi skuad yang kemudian mendominasi Inggris.</p><p>Arsenal menjuarai liga dengan selisih tujuh poin, tidak terkalahkan di laga tandang, dan mencetak gol di setiap pertandingan liga. Ketiga kekalahan liga justru terjadi di Highbury. Ljungberg tampil gemilang di paruh kedua musim, sementara Henry mencetak 32 gol di semua kompetisi.</p><p>Musim ini juga menjadi perpisahan bagi kapten Tony Adams setelah hampir 20 tahun, bersama Lee Dixon dan pelatih kiper Bob Wilson. Wenger dinobatkan sebagai Manajer Terbaik, dan Ljungberg meraih penghargaan Pemain Terbaik Barclaycard.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">25 Nov 2001</p><p class="mt-1 font-semibold leading-snug">Arsenal 3–1 Man United</p><p class="t-sm mt-2 text-muted">Henry mencetak dua gol setelah blunder kiper Fabien Barthez.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">4 Mei 2002</p><p class="mt-1 font-semibold leading-snug">Arsenal 2–0 Chelsea</p><p class="t-sm mt-2 text-muted">Final Piala FA. Gol Ray Parlour dan Freddie Ljungberg memastikan trofi pertama dari double.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">8 Mei 2002</p><p class="mt-1 font-semibold leading-snug">Man United 0–1 Arsenal</p><p class="t-sm mt-2 text-muted">Gol Sylvain Wiltord di Old Trafford memastikan gelar liga dan double ketiga dalam sejarah klub.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Juara — menang 2–0 atas Chelsea di final</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Babak kelima — kalah 0–4 dari Blackburn</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Champions: fase grup kedua, peringkat ketiga grup</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Sol Campbell</li><li class="chip">Giovanni van Bronckhorst</li><li class="chip">Francis Jeffers</li><li class="chip">Richard Wright</li><li class="chip">Junichi Inamoto</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Nelson Vivas</li><li class="chip">Sylvinho</li><li class="chip">John Lukic</li><li class="chip">Stefan Malz</li><li class="chip">Guy Demel</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2001%E2%80%9302_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2001/02</a></p>
     </div>
   </article>
   <article id="musim-2002-03" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
@@ -154,9 +204,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="trophy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Piala FA</span><span class="trophy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Community Shield</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Musim dibuka dengan kemenangan atas Liverpool di Community Shield. Arsenal sempat memimpin klasemen dengan jarak lebar, tetapi kehilangan momentum di bulan-bulan terakhir dan disalip Manchester United. Gelar Piala FA kembali dipertahankan lewat gol tunggal Robert Pirès ke gawang Southampton — pelajaran soal konsistensi yang langsung dipakai pada musim berikutnya.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">2</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">78</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">23-9-6</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">85:42</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Thierry Henry (32) di semua kompetisi · liga: Thierry Henry 24</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2002/03</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Patrick Vieira resmi menjadi kapten setelah Tony Adams pensiun, dan Gilberto Silva datang sebagai jangkar lini tengah. Arsenal memulai musim dengan sangat tajam dan memecahkan rekor mencetak gol di 47 laga liga beruntun serta 22 laga tandang tanpa kalah.</p><p>Arsenal sempat unggul delapan poin di puncak klasemen, tetapi kehilangan konsistensi di musim semi. Imbang 2–2 melawan Manchester United pada April menjadi titik balik, dan Arsenal akhirnya finis kedua dengan 78 poin.</p><p>Hiburan datang dari Piala FA: Arsenal menjadi tim pertama yang mempertahankan trofi itu sejak Tottenham pada awal 1980-an. Henry kembali mencetak 32 gol dan menembus 100 gol untuk klub pada Januari 2003.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">11 Agu 2002</p><p class="mt-1 font-semibold leading-snug">Arsenal 1–0 Liverpool</p><p class="t-sm mt-2 text-muted">Community Shield. Gilberto Silva mencetak gol kemenangan pada debutnya.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">16 Apr 2003</p><p class="mt-1 font-semibold leading-snug">Arsenal 2–2 Man United</p><p class="t-sm mt-2 text-muted">Laga penentu gelar. Campbell dikartu merah dan Vieira cedera; momentum juara berpindah ke United.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">17 Mei 2003</p><p class="mt-1 font-semibold leading-snug">Arsenal 1–0 Southampton</p><p class="t-sm mt-2 text-muted">Gol Robert Pirès di Cardiff membuat Arsenal mempertahankan Piala FA.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Juara — menang 1–0 atas Southampton di final</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Babak ketiga — kalah 2–3 dari Sunderland</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Champions: fase grup kedua, peringkat ketiga grup</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Community Shield</dt><dd class="t-sm text-muted">Juara — menang 1–0 atas Liverpool</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Pascal Cygan</li><li class="chip">Gilberto Silva</li><li class="chip">Rami Shaaban</li><li class="chip">Guillaume Warmuz</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Lee Dixon</li><li class="chip">Tony Adams</li><li class="chip">Carlin Itonga</li><li class="chip">Alex Manninger</li><li class="chip">Rohan Ricketts</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2002%E2%80%9303_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2002/03</a></p>
     </div>
   </article>
   <article id="musim-2003-04" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
@@ -177,9 +252,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="trophy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Premier League</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Arsenal menjalani 38 laga liga tanpa sekali pun kalah: 26 menang dan 12 imbang, total 90 poin. Prosesnya dibangun dari ketenangan Jens Lehmann, duet Sol Campbell–Kolo Touré, kreativitas Pirès dan Dennis Bergkamp, serta Henry yang mencetak 30 gol liga. Di bulan September, imbang 0–0 yang panas di Old Trafford menjadi titik di mana tim ini menyadari bahwa mereka sulit dikalahkan.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">1</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">90</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">26-12-0</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">73:26</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Thierry Henry (39) di semua kompetisi · liga: Thierry Henry 30</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2003/04</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Musim yang kemudian dikenal sebagai The Invincibles. Wenger mendatangkan kiper Jens Lehmann untuk menggantikan David Seaman, sementara Cesc Fàbregas yang masih remaja tiba dari akademi Barcelona dan José Antonio Reyes direkrut pada Januari.</p><p>Arsenal menyelesaikan 38 laga liga dengan 26 kemenangan dan 12 imbang, tanpa satu kekalahan pun. Itu menjadi musim tak terkalahkan pertama di kasta teratas Inggris sejak Preston North End pada 1888/89. Henry mencetak 30 gol liga dan 39 gol di semua kompetisi.</p><p>Kekalahan justru datang di piala: tersingkir dari Manchester United di semifinal Piala FA dan dari Chelsea di perempat final Liga Champions. Di liga, rangkaian tanpa kalah terus berlanjut hingga 49 laga, rekor yang belum pernah dipecahkan.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">25 Nov 2003</p><p class="mt-1 font-semibold leading-snug">Inter Milan 1–5 Arsenal</p><p class="t-sm mt-2 text-muted">Kemenangan besar di San Siro yang menyelamatkan kampanye Liga Champions.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">16 Apr 2004</p><p class="mt-1 font-semibold leading-snug">Arsenal 5–0 Leeds</p><p class="t-sm mt-2 text-muted">Thierry Henry mencetak empat gol dalam satu laga.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">25 Apr 2004</p><p class="mt-1 font-semibold leading-snug">Tottenham 2–2 Arsenal</p><p class="t-sm mt-2 text-muted">Gelar liga dipastikan di White Hart Lane, kandang rival sekota.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Semifinal — kalah 0–1 dari Man United</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Semifinal — kalah agregat 1–3 dari Middlesbrough</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Champions: perempat final, kalah agregat 2–3 dari Chelsea</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Community Shield</dt><dd class="t-sm text-muted">Runner-up — imbang 1–1, kalah adu penalti dari Man United</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Jens Lehmann</li><li class="chip">José Antonio Reyes</li><li class="chip">Gaël Clichy</li><li class="chip">Johan Djourou</li><li class="chip">Cesc Fàbregas</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">David Seaman</li><li class="chip">Oleh Luzhnyi</li><li class="chip">Graham Barrett</li><li class="chip">Francis Jeffers</li><li class="chip">Giovanni van Bronckhorst</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2003%E2%80%9304_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2003/04</a></p>
     </div>
   </article>
   <article id="musim-2004-05" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
@@ -200,9 +300,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="trophy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Piala FA</span><span class="trophy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Community Shield</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Rentetan tak terkalahkan berlanjut hingga 49 laga liga sebelum terhenti di Old Trafford pada Oktober 2004. Arsenal finis kedua di belakang Chelsea, tetapi menutup musim dengan menang adu penalti atas Manchester United di final Piala FA. Penendang terakhirnya Patrick Vieira — tendangan terakhirnya untuk klub.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">2</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">83</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">25-8-5</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">87:36</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Thierry Henry (30) di semua kompetisi · liga: Thierry Henry 25</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2004/05</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Arsenal memulai musim dengan memperpanjang rekor tak terkalahkan hingga 49 laga, sebelum terhenti di Old Trafford pada Oktober. Robin van Persie datang dari Feyenoord, dan Cesc Fàbregas menjadi pemain termuda klub di Premier League pada usia 17 tahun.</p><p>Setelah kekalahan itu, Arsenal kesulitan mengejar Chelsea asuhan José Mourinho dan finis kedua dengan 83 poin. Pada Februari 2005, Arsenal untuk pertama kalinya memainkan skuad tanpa satu pun pemain Inggris.</p><p>Musim ditutup dengan Piala FA ke-10 lewat adu penalti melawan Manchester United di Cardiff. Henry kembali menjadi pencetak gol terbanyak dengan 30 gol, dan itu menjadi trofi terakhir Vieira sebelum pindah ke Juventus.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">25 Agu 2004</p><p class="mt-1 font-semibold leading-snug">Arsenal 3–0 Blackburn</p><p class="t-sm mt-2 text-muted">Arsenal memecahkan rekor Inggris dengan 43 laga liga beruntun tanpa kalah.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">24 Okt 2004</p><p class="mt-1 font-semibold leading-snug">Man United 2–0 Arsenal</p><p class="t-sm mt-2 text-muted">Rangkaian 49 laga liga tak terkalahkan resmi berakhir di Old Trafford.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">21 Mei 2005</p><p class="mt-1 font-semibold leading-snug">Arsenal 0–0 Man United (pen 5–4)</p><p class="t-sm mt-2 text-muted">Final Piala FA. Patrick Vieira mencetak penalti penentu dalam laga terakhirnya untuk Arsenal.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Juara — imbang 0–0, menang adu penalti 5–4 atas Man United</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Perempat final — kalah 0–1 dari Man United</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Champions: 16 besar, kalah agregat 2–3 dari Bayern</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Community Shield</dt><dd class="t-sm text-muted">Juara — menang 3–1 atas Man United</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Robin van Persie</li><li class="chip">Manuel Almunia</li><li class="chip">Mathieu Flamini</li><li class="chip">Emmanuel Eboué</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Martin Keown</li><li class="chip">Ray Parlour</li><li class="chip">Nwankwo Kanu</li><li class="chip">Francis Jeffers</li><li class="chip">Sylvain Wiltord</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2004%E2%80%9305_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2004/05</a></p>
     </div>
   </article>
   <article id="musim-2005-06" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
@@ -223,9 +348,34 @@
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="chip">Tanpa trofi besar</span>
       </div>
-      <h3 class="t-xs mt-7 font-semibold uppercase tracking-[0.14em] text-muted">Proses</h3>
-      <p class="mt-2 max-w-prose">Musim terakhir di Highbury ditutup dengan kemenangan 4–2 atas Wigan dan hat-trick Henry, sekaligus merebut posisi empat dari Tottenham di hari terakhir. Di Eropa, Arsenal mencatat 10 laga beruntun tanpa kebobolan dan mencapai final Liga Champions pertama mereka di Paris. Meski unggul lewat sundulan Sol Campbell, Arsenal yang bermain dengan 10 orang kalah 2–1 dari Barcelona.</p>
       
+      <dl class="season-stats mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <div class="bg-white p-4"><dt class="t-xs text-muted">Posisi liga</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">4</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Poin</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">67</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Menang-Seri-Kalah</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">20-7-11</dd></div><div class="bg-white p-4"><dt class="t-xs text-muted">Gol (cetak:kebobolan)</dt><dd class="font-display t-xl mt-1 font-medium tabular-nums">68:31</dd></div>
+      </dl>
+      <p class="t-xs mt-3 text-muted"><span class="font-semibold text-ink">Pencetak gol terbanyak:</span> Thierry Henry (33) di semua kompetisi · liga: Thierry Henry 27</p>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Berita musim 2005/06</h3>
+      <div class="news mt-3 max-w-prose space-y-4">
+        <p class="t-base text-ink">Penjualan Patrick Vieira ke Juventus membuat Thierry Henry menjadi kapten. Skuad semakin muda dengan kedatangan Alexander Hleb, Emmanuel Adebayor, dan Theo Walcott, sementara Fàbregas menjadi poros lini tengah.</p><p>Di liga, Arsenal tidak stabil dan baru memastikan peringkat empat di hari terakhir, ketika Tottenham kalah dari West Ham. Laga itu juga menjadi perpisahan dengan Highbury setelah 93 tahun.</p><p>Eropa menjadi panggung utama. Arsenal menyingkirkan Real Madrid, Juventus, dan Villarreal, lalu menjadi klub London pertama yang mencapai final Liga Champions. Di Paris, kartu merah Lehmann pada menit ke-18 membuat Arsenal bermain dengan sepuluh orang dan kalah 1–2.</p>
+      </div>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Laga kunci</h3>
+      <ol class="mt-3 grid gap-3 lg:grid-cols-3">
+        <li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">25 Apr 2006</p><p class="mt-1 font-semibold leading-snug">Villarreal 0–0 Arsenal</p><p class="t-sm mt-2 text-muted">Lehmann menepis penalti akhir. Arsenal lolos ke final dengan rekor sepuluh laga beruntun tanpa kebobolan.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">7 Mei 2006</p><p class="mt-1 font-semibold leading-snug">Arsenal 4–2 Wigan</p><p class="t-sm mt-2 text-muted">Laga terakhir di Highbury. Hat-trick Henry mengamankan peringkat empat.</p></li><li class="match-card rounded-2xl border border-line bg-white p-4"><p class="t-xs text-muted">17 Mei 2006</p><p class="mt-1 font-semibold leading-snug">Barcelona 2–1 Arsenal</p><p class="t-sm mt-2 text-muted">Final Liga Champions di Paris. Lehmann dikartu merah, Campbell membuka skor, tetapi Barcelona membalikkan keadaan.</p></li>
+      </ol>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Perjalanan di kompetisi</h3>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala FA</dt><dd class="t-sm text-muted">Babak keempat — kalah 0–1 dari Bolton</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Piala Liga</dt><dd class="t-sm text-muted">Semifinal — tersingkir gol tandang dari Wigan (agregat 2–2)</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Eropa</dt><dd class="t-sm text-muted">Liga Champions: final, kalah 1–2 dari Barcelona</dd></div><div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"><dt class="t-sm font-semibold">Community Shield</dt><dd class="t-sm text-muted">Runner-up — kalah 1–2 dari Chelsea</dd></div>
+      </dl>
+
+      <h3 class="t-xs mt-9 font-semibold uppercase tracking-[0.14em] text-muted">Bursa transfer</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><p class="t-xs font-semibold text-ink">Datang</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Alexander Hleb</li><li class="chip">Abou Diaby</li><li class="chip">Emmanuel Adebayor</li><li class="chip">Theo Walcott</li><li class="chip">Nicklas Bendtner</li></ul></div>
+        <div><p class="t-xs font-semibold text-ink">Pergi</p><ul class="mt-2 flex flex-wrap gap-1.5"><li class="chip">Patrick Vieira</li><li class="chip">Jermaine Pennant</li><li class="chip">Stuart Taylor</li><li class="chip">David Bentley</li><li class="chip">Quincy Owusu-Abeyie</li></ul></div>
+      </div>
+
+      <p class="t-xs mt-8 text-muted">Sumber: <a class="underline decoration-line underline-offset-2 hover:text-ink" href="https://en.wikipedia.org/wiki/2005%E2%80%9306_Arsenal_F.C._season" target="_blank" rel="noopener">Wikipedia — musim 2005/06</a></p>
     </div>
   </article>
   <p class="t-xs border-t border-line pt-6 text-muted">Foto jersey kandang resmi tiap musim bersumber dari <a class="underline underline-offset-2 hover:text-ink" href="https://www.footballkitarchive.com/arsenal-fc-kits-t9/" target="_blank" rel="noopener">Football Kit Archive</a>. Lambang dan desain jersey adalah merek dagang Arsenal FC dan pabrikannya.</p>
