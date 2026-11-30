@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js','gsap-on')</script>
 </head>
 <body>
 
@@ -61,7 +61,7 @@
 
 <section class="wrap pb-10 pt-10 md:pt-16">
   <p class="eyebrow">Stadion</p>
-  <h1 class="font-display t-3xl mt-4 max-w-4xl font-medium tracking-tight">Tiga rumah, satu identitas.</h1>
+  <h1 data-split class="font-display t-3xl mt-4 max-w-4xl font-medium tracking-tight">Tiga rumah, satu identitas.</h1>
   <p class="t-base mt-6 max-w-prose text-muted">Perjalanan Arsenal juga perjalanan kandangnya: dari lapangan terbuka di Plumstead, Highbury yang legendaris, hingga Emirates Stadium yang dibangun hanya sekitar 500 meter dari rumah lamanya.</p>
 </section>
 
@@ -84,7 +84,7 @@
   <div class="grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
     <div class="reveal">
       <p class="eyebrow">Sebelum 1913</p>
-      <h2 class="font-display t-xl mt-3 font-medium">Kandang-kandang awal di Plumstead</h2>
+      <h2 data-scramble class="font-display t-xl mt-3 font-medium">Kandang-kandang awal di Plumstead</h2>
       <p class="mt-4 text-muted">Di Woolwich, klub beberapa kali berpindah lapangan karena masalah sewa dan kondisi tanah. Manor Ground menjadi rumah paling lama sebelum Henry Norris memutuskan pindah ke utara demi penonton yang lebih banyak.</p>
       
 <figure class="figure mt-8">
@@ -103,7 +103,7 @@
     <div class="grid gap-10 md:grid-cols-[1.1fr_1fr] md:gap-16">
       <div class="reveal">
         <p class="eyebrow">1913 — 2006</p>
-        <h2 class="font-display t-2xl mt-3 font-medium">Highbury, "Home of Football"</h2>
+        <h2 data-scramble class="font-display t-2xl mt-3 font-medium">Highbury, "Home of Football"</h2>
         <div class="prose-a mt-5">
           <p>Highbury dirancang oleh arsitek stadion Archibald Leitch dan dibuka 6 September 1913 meski belum selesai, dengan kemenangan 2–1 atas Leicester Fosse. Pada 1930-an, saat Arsenal sedang berjaya, klub membangun West Stand (1932) dan East Stand (1936) bergaya art deco — East Stand kini menjadi bangunan cagar budaya.</p>
           <p>Rekor penonton tercatat 73.295 orang saat melawan Sunderland pada 9 Maret 1935. Setelah Laporan Taylor mewajibkan stadion serba-kursi, kapasitasnya turun menjadi 38.419. Karena dikelilingi permukiman dan status cagar budaya, Highbury sulit diperluas — alasan utama Arsenal pindah.</p>
@@ -137,7 +137,7 @@
     </div>
     <div class="reveal order-1 md:order-2">
       <p class="eyebrow">2006 — sekarang</p>
-      <h2 class="font-display t-2xl mt-3 font-medium">Emirates Stadium</h2>
+      <h2 data-scramble class="font-display t-2xl mt-3 font-medium">Emirates Stadium</h2>
       <div class="prose-a mt-5">
         <p>Rencana pindah dimulai pada 1999 dengan lahan industri di Ashburton Grove. Setelah pendanaan terkunci, pembangunan dimulai Februari 2004 oleh kontraktor Sir Robert McAlpine dengan desain dari HOK Sport (kini Populous). Biayanya sekitar £390 juta — utang yang membuat Arsenal harus berhemat di bursa transfer selama bertahun-tahun.</p>
         <p>Stadion dibuka 22 Juli 2006 dengan laga testimonial Dennis Bergkamp melawan Ajax, dan diresmikan Pangeran Philip pada 26 Oktober 2006. Kapasitasnya kini 60.704 kursi. Sejak 2009, klub menambahkan mural para legenda, patung, dan nama-nama tribun lama agar stadion terasa seperti rumah — proses yang dikenal sebagai "Arsenalisation".</p>
@@ -149,7 +149,7 @@
 
 <section class="wrap mt-20 md:mt-28">
   <p class="eyebrow">Perbandingan</p>
-  <h2 class="font-display t-xl mt-3 font-medium">Highbury vs Emirates</h2>
+  <h2 data-scramble class="font-display t-xl mt-3 font-medium">Highbury vs Emirates</h2>
   <div class="reveal mt-8 overflow-x-auto rounded-2xl border border-line">
     <table class="t-sm w-full min-w-[34rem] text-left">
       <thead class="bg-paper2"><tr><th class="p-4 font-semibold text-muted" scope="col"></th><th class="p-4 font-display t-lg font-semibold" scope="col">Highbury</th><th class="p-4 font-display t-lg font-semibold" scope="col">Emirates</th></tr></thead>
@@ -165,7 +165,7 @@
   <div class="grid items-center gap-10 md:grid-cols-2 md:gap-16">
     <div class="reveal">
       <p class="eyebrow">Highbury hari ini</p>
-      <h2 class="font-display t-xl mt-3 font-medium">Dari lapangan menjadi taman</h2>
+      <h2 data-scramble class="font-display t-xl mt-3 font-medium">Dari lapangan menjadi taman</h2>
       <p class="mt-4 text-muted">Setelah ditinggalkan, Highbury diubah menjadi kompleks apartemen Highbury Square. Fasad East dan West Stand dipertahankan, dan bekas lapangannya menjadi taman di tengah kompleks. Foto udara tahun 2007 di samping memperlihatkan kedua stadion yang letaknya berdekatan.</p>
     </div>
     <div class="grid grid-cols-2 gap-4">
@@ -210,6 +210,10 @@
     </div>
   </div>
 </footer>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
+<script src="vendor/ScrambleTextPlugin.min.js" defer></script>
 <script src="main.js" defer></script>
 </body>
 </html>

@@ -75,3 +75,72 @@
     $$('[data-season]').forEach((s) => sio.observe(s));
   }
 })();
+
+// Animasi teks dengan GSAP: split text (hero), marquee, scramble (judul section).
+(function () {
+  const root = document.documentElement;
+  const g = window.gsap;
+  if (!g || !window.SplitText || !window.ScrambleTextPlugin || !window.ScrollTrigger) {
+    root.classList.remove('gsap-on');
+    return;
+  }
+  g.registerPlugin(SplitText, ScrambleTextPlugin, ScrollTrigger);
+
+  const mm = g.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    // 1) Judul hero: huruf demi huruf naik dari bawah, sekali saat halaman dibuka.
+    const heads = Array.from(document.querySelectorAll('[data-split]'));
+    let splits = [];
+    const runSplit = () => {
+      heads.forEach((h) => {
+        // "words,chars" menjaga kata tetap utuh saat baris membungkus di HP.
+        const st = SplitText.create(h, { type: 'words,chars', aria: 'auto' });
+        splits.push(st);
+        g.set(h, { visibility: 'visible' });
+        g.from(st.chars, {
+          yPercent: 110, autoAlpha: 0, duration: 0.7, ease: 'power3.out',
+          stagger: 0.025, delay: 0.1,
+          onComplete: () => st.revert(),
+        });
+      });
+    };
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(runSplit);
+
+    // 2) Marquee: satu baris besar berjalan pelan tanpa putus.
+    const tweens = Array.from(document.querySelectorAll('.marquee-track')).map((t) =>
+      g.to(t, { xPercent: -50, duration: 60, ease: 'none', repeat: -1 }));
+
+    // 3) Scramble: saat judul section terlihat, acak sebentar lalu susun jadi teks asli.
+    const triggers = Array.from(document.querySelectorAll('[data-scramble]')).map((el) => {
+      const original = el.textContent.trim();
+      return ScrollTrigger.create({
+        trigger: el, start: 'top 88%', once: true,
+        onEnter: () => {
+          // Acak per kata agar spasi dan lebar baris tetap sama (rapi di HP).
+          el.setAttribute('aria-label', original);
+          const st = SplitText.create(el, { type: 'words', aria: 'none' });
+          st.words.forEach((w) => {
+            const txt = w.textContent;
+            g.set(w, { display: 'inline-block', minWidth: w.offsetWidth });
+            g.to(w, {
+              duration: 0.9, ease: 'none',
+              scrambleText: { text: txt, chars: 'abcdefghijklmnoprstuvwxyz', speed: 0.6, revealDelay: 0.25 },
+            });
+          });
+          g.delayedCall(1.05, () => { st.revert(); el.removeAttribute('aria-label'); });
+        },
+      });
+    });
+
+    return () => {
+      splits.forEach((s) => s.revert());
+      tweens.forEach((t) => t.kill());
+      triggers.forEach((t) => t.kill());
+    };
+  });
+
+  // Reduced motion: tampilkan semua teks langsung tanpa animasi.
+  mm.add('(prefers-reduced-motion: reduce)', () => {
+    root.classList.remove('gsap-on');
+  });
+})();

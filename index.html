@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js','gsap-on')</script>
 </head>
 <body>
 
@@ -62,7 +62,7 @@
 <section class="wrap grid items-center gap-10 pb-16 pt-10 md:grid-cols-[1.1fr_1fr] md:gap-14 md:pb-24 md:pt-16">
   <div>
     <p class="eyebrow">Sejarah Arsenal Football Club</p>
-    <h1 class="font-display t-3xl mt-4 font-medium tracking-tight">Dari bengkel senjata di Woolwich ke puncak Inggris.</h1>
+    <h1 data-split class="font-display t-3xl mt-4 font-medium tracking-tight">Dari bengkel senjata di Woolwich ke puncak Inggris.</h1>
     <p class="t-base mt-6 max-w-prose text-muted">Arsip ringkas tentang perjalanan Arsenal: bagaimana klub ini lahir, kejayaannya sepanjang abad ke-20, dan proses di balik setiap gelar sejak tahun 2000 — lengkap dengan jersey yang dipakai di setiap musim.</p>
     <div class="mt-8 flex flex-wrap gap-3">
       <a href="asal-usul.html" class="btn-primary">Mulai dari asal usul <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -76,7 +76,11 @@
 </figure>
 </section>
 
-<section class="border-y border-line bg-paper2">
+<section class="marquee border-y border-line py-6 md:py-8" aria-label="Arsenal: Woolwich 1886, Highbury 1913, Emirates 2006, The Invincibles, 14 gelar juara Inggris">
+  <div class="marquee-track" aria-hidden="true"><span class="marquee-item font-display">Woolwich 1886 <i>·</i> Highbury 1913 <i>·</i> Emirates 2006 <i>·</i> The Invincibles <i>·</i> 14 gelar juara Inggris <i>·</i>&nbsp;</span><span class="marquee-item font-display">Woolwich 1886 <i>·</i> Highbury 1913 <i>·</i> Emirates 2006 <i>·</i> The Invincibles <i>·</i> 14 gelar juara Inggris <i>·</i>&nbsp;</span></div>
+</section>
+
+<section class="border-b border-line bg-paper2">
   <div class="wrap grid grid-cols-2 gap-y-8 py-10 md:grid-cols-4">
     <div class="reveal"><p class="font-display t-2xl font-medium text-gunner">14</p><p class="t-sm mt-1 text-muted">Gelar juara Inggris</p></div><div class="reveal"><p class="font-display t-2xl font-medium text-gunner">14</p><p class="t-sm mt-1 text-muted">Piala FA — rekor</p></div><div class="reveal"><p class="font-display t-2xl font-medium text-gunner">2</p><p class="t-sm mt-1 text-muted">Piala Liga</p></div><div class="reveal"><p class="font-display t-2xl font-medium text-gunner">2</p><p class="t-sm mt-1 text-muted">Trofi Eropa</p></div>
   </div>
@@ -86,7 +90,7 @@
   <div class="grid gap-10 md:grid-cols-[1fr_2fr] md:gap-16">
     <div class="md:sticky md:top-24 md:self-start">
       <p class="eyebrow">Abad ke-20</p>
-      <h2 class="font-display t-2xl mt-3 font-medium">Sepuluh momen yang membentuk klub</h2>
+      <h2 data-scramble class="font-display t-2xl mt-3 font-medium">Sepuluh momen yang membentuk klub</h2>
       <p class="t-base mt-4 text-muted">Sebelum era modern, Arsenal sudah melewati perpindahan kota, dominasi 1930-an, dan tiga gelar Double. Ringkasan ini menjadi latar untuk halaman-halaman era sesudahnya.</p>
       <a href="asal-usul.html" class="t-sm mt-6 inline-flex items-center gap-2 font-semibold text-gunner">Cerita lengkap asal usul <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
@@ -160,7 +164,7 @@
   <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
     <div>
       <p class="eyebrow">2000 — sekarang</p>
-      <h2 class="font-display t-2xl mt-3 font-medium">Sejarah per era</h2>
+      <h2 data-scramble class="font-display t-2xl mt-3 font-medium">Sejarah per era</h2>
     </div>
     <p class="t-sm max-w-md text-muted">Setiap halaman berisi pencapaian, proses, dan foto jersey kandang resmi untuk tiap musim.</p>
   </div>
@@ -260,6 +264,10 @@
     </div>
   </div>
 </footer>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
+<script src="vendor/ScrambleTextPlugin.min.js" defer></script>
 <script src="main.js" defer></script>
 </body>
 </html>

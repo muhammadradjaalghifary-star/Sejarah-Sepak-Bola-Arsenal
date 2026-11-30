@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js','gsap-on')</script>
 </head>
 <body>
 
@@ -64,7 +64,7 @@
     <a href="era-2000-2005.html" class="t-xs shrink-0 rounded-full border px-4 py-2 font-semibold border-line text-muted hover:border-ink hover:text-ink">2000–2005</a><a href="era-2006-2010.html" class="t-xs shrink-0 rounded-full border px-4 py-2 font-semibold border-ink bg-ink text-white" aria-current="page">2006–2010</a><a href="era-2011-2015.html" class="t-xs shrink-0 rounded-full border px-4 py-2 font-semibold border-line text-muted hover:border-ink hover:text-ink">2011–2015</a><a href="era-2016-2020.html" class="t-xs shrink-0 rounded-full border px-4 py-2 font-semibold border-line text-muted hover:border-ink hover:text-ink">2016–2020</a><a href="era-2021-sekarang.html" class="t-xs shrink-0 rounded-full border px-4 py-2 font-semibold border-line text-muted hover:border-ink hover:text-ink">2021–sekarang</a>
   </nav>
   <p class="eyebrow">Sejarah per Era · Arsène Wenger</p>
-  <h1 class="font-display t-3xl mt-4 font-medium tracking-tight">2006–2010<span class="block text-muted">Rumah Baru, Tim Muda</span></h1>
+  <h1 data-split class="font-display t-3xl mt-4 font-medium tracking-tight">2006–2010<span class="block text-muted">Rumah Baru, Tim Muda</span></h1>
   <p class="t-base mt-6 max-w-prose text-muted">Pindah ke Emirates Stadium berarti utang besar untuk pembangunan. Wenger merespons dengan proyek pemain muda — sepak bola indah, tetapi trofi tak kunjung datang.</p>
   <dl class="mt-10 grid grid-cols-3 gap-4 border-y border-line py-6">
     <div><dt class="sr-only">Kursi di stadion baru</dt><dd><span class="block font-display t-xl font-medium">60.000+</span><span class="t-xs mt-1 block text-muted">Kursi di stadion baru</span></dd></div><div><dt class="sr-only">Musim beruntun di empat besar</dt><dd><span class="block font-display t-xl font-medium">5</span><span class="t-xs mt-1 block text-muted">Musim beruntun di empat besar</span></dd></div><div><dt class="sr-only">Trofi besar</dt><dd><span class="block font-display t-xl font-medium">0</span><span class="t-xs mt-1 block text-muted">Trofi besar</span></dd></div>
@@ -101,7 +101,7 @@
         <span class="font-display t-2xl font-medium text-gunner">2006/07</span>
         
       </div>
-      <h2 class="font-display t-xl mt-2 font-medium">Musim pertama di Emirates</h2>
+      <h2 data-scramble class="font-display t-xl mt-2 font-medium">Musim pertama di Emirates</h2>
       <p class="t-sm mt-2 font-semibold text-muted">Peringkat 4 Premier League</p>
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="chip">Tanpa trofi besar</span>
@@ -124,7 +124,7 @@
         <span class="font-display t-2xl font-medium text-gunner">2007/08</span>
         
       </div>
-      <h2 class="font-display t-xl mt-2 font-medium">Hampir juara tanpa Henry</h2>
+      <h2 data-scramble class="font-display t-xl mt-2 font-medium">Hampir juara tanpa Henry</h2>
       <p class="t-sm mt-2 font-semibold text-muted">Peringkat 3 Premier League</p>
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="chip">Tanpa trofi besar</span>
@@ -147,7 +147,7 @@
         <span class="font-display t-2xl font-medium text-gunner">2008/09</span>
         
       </div>
-      <h2 class="font-display t-xl mt-2 font-medium">Terhenti di semifinal</h2>
+      <h2 data-scramble class="font-display t-xl mt-2 font-medium">Terhenti di semifinal</h2>
       <p class="t-sm mt-2 font-semibold text-muted">Peringkat 4 Premier League · Semifinal Liga Champions</p>
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="chip">Tanpa trofi besar</span>
@@ -170,7 +170,7 @@
         <span class="font-display t-2xl font-medium text-gunner">2009/10</span>
         
       </div>
-      <h2 class="font-display t-xl mt-2 font-medium">Malam Messi</h2>
+      <h2 data-scramble class="font-display t-xl mt-2 font-medium">Malam Messi</h2>
       <p class="t-sm mt-2 font-semibold text-muted">Peringkat 3 Premier League</p>
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="chip">Tanpa trofi besar</span>
@@ -193,7 +193,7 @@
         <span class="font-display t-2xl font-medium text-gunner">2010/11</span>
         
       </div>
-      <h2 class="font-display t-xl mt-2 font-medium">Final Wembley yang menyakitkan</h2>
+      <h2 data-scramble class="font-display t-xl mt-2 font-medium">Final Wembley yang menyakitkan</h2>
       <p class="t-sm mt-2 font-semibold text-muted">Peringkat 4 Premier League</p>
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="chip">Tanpa trofi besar</span>
@@ -234,6 +234,10 @@
     </div>
   </div>
 </footer>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
+<script src="vendor/ScrambleTextPlugin.min.js" defer></script>
 <script src="main.js" defer></script>
 </body>
 </html>
