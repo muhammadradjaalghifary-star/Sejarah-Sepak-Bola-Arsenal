@@ -10,9 +10,13 @@
 <meta name="theme-color" content="#F7F4EF">
 <link rel="icon" type="image/png" href="img/arsenal-crest.png">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap">
+<link id="fontsCss" rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap"></noscript>
+<link rel="stylesheet" href="style.css?v=3">
 <script>document.documentElement.classList.add('js','gsap-on')</script>
+<script src="app.js?v=3" defer></script>
 </head>
 <body>
 
@@ -20,7 +24,7 @@
 <header class="header sticky top-0 z-50 px-3 pt-3 sm:px-5">
   <div class="nav-pill relative mx-auto flex h-14 max-w-content items-center justify-between gap-4 rounded-full pl-3 pr-1.5 sm:pl-4">
     <a href="index.html" class="flex items-center gap-3" aria-label="Arsip Arsenal — beranda">
-      <img src="img/arsenal-crest.png" alt="Lambang Arsenal FC" width="30" height="35" class="h-8 w-auto">
+      <img src="img/arsenal-crest-72.webp" srcset="img/arsenal-crest-72.webp 72w, img/arsenal-crest-144.webp 144w" sizes="28px" width="72" height="85" alt="Lambang Arsenal FC" class="h-8 w-auto">
       <span class="leading-tight"><span class="block font-display text-[1.15rem] font-semibold">Arsip Arsenal</span><span class="block t-xs text-muted -mt-0.5">Sejarah · 1886–sekarang</span></span>
     </a>
     <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigasi utama">
@@ -68,12 +72,12 @@
 <section class="wrap">
   <div class="grid gap-4 md:grid-cols-2">
     <figure class="figure relative">
-      <img src="img/highbury-east.webp" alt="Fasad art deco East Stand Highbury berwarna putih dengan jendela merah dan tulisan Arsenal Stadium" fetchpriority="high" class="aspect-[4/3]">
+      <img src="img/highbury-east-800.webp" srcset="img/highbury-east-480.webp 480w, img/highbury-east-800.webp 800w, img/highbury-east-1200.webp 1200w" sizes="(min-width:768px) 600px, 100vw" width="800" height="584" alt="Fasad art deco East Stand Highbury berwarna putih dengan jendela merah dan tulisan Arsenal Stadium" fetchpriority="high" class="aspect-[4/3]">
       <span class="t-xs absolute left-3 top-3 rounded-full bg-paper/90 px-3 py-1 font-semibold">Lama · Highbury</span>
       <figcaption class="figcap">Fasad East Stand Highbury, 2005. Foto: Qwghlm via <a href="https://commons.wikimedia.org/wiki/File:Arsenal_Stadium_Highbury_east_facade.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0</figcaption>
     </figure>
     <figure class="figure relative">
-      <img src="img/emirates-2016.webp" alt="Bagian luar Emirates Stadium dengan mural para legenda Arsenal dan lambang klub" class="aspect-[4/3]">
+      <img src="img/emirates-2016-800.webp" srcset="img/emirates-2016-480.webp 480w, img/emirates-2016-800.webp 800w, img/emirates-2016-1200.webp 1200w" sizes="(min-width:768px) 600px, 100vw" width="800" height="598" alt="Bagian luar Emirates Stadium dengan mural para legenda Arsenal dan lambang klub" class="aspect-[4/3]">
       <span class="t-xs absolute left-3 top-3 rounded-full bg-paper/90 px-3 py-1 font-semibold">Baru · Emirates</span>
       <figcaption class="figcap">Emirates Stadium, 2016. Via <a href="https://commons.wikimedia.org/wiki/File:Emirates_Stadium_2016.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC0</figcaption>
     </figure>
@@ -88,7 +92,7 @@
       <p class="mt-4 text-muted">Di Woolwich, klub beberapa kali berpindah lapangan karena masalah sewa dan kondisi tanah. Manor Ground menjadi rumah paling lama sebelum Henry Norris memutuskan pindah ke utara demi penonton yang lebih banyak.</p>
       
 <figure class="figure mt-8">
-  <img src="img/manor-1905.webp" alt="Pertandingan di Manor Ground tahun 1905 dengan tribun beratap di latar belakang" class="aspect-[16/10]" loading="lazy" decoding="async">
+  <img src="img/manor-1905-800.webp" srcset="img/manor-1905-480.webp 480w, img/manor-1905-800.webp 800w, img/manor-1905-1200.webp 1200w" sizes="(min-width:768px) 600px, 100vw" width="800" height="451" alt="Pertandingan di Manor Ground tahun 1905 dengan tribun beratap di latar belakang" class="aspect-[16/10]" loading="lazy" decoding="async">
   <figcaption class="figcap">Manor Ground, 1905. Domain publik via <a href="https://commons.wikimedia.org/wiki/File:Manor_Ground,_Woolwich_Arsenal_vs._Everton.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
     </div>
@@ -113,12 +117,12 @@
       <div class="grid gap-6">
         
 <figure class="figure reveal">
-  <img src="img/highbury-northbank.webp" alt="Tribun North Bank Highbury dengan kursi merah dan atap, dilihat dari lapangan" class="aspect-[4/3]" loading="lazy" decoding="async">
+  <img src="img/highbury-northbank-800.webp" srcset="img/highbury-northbank-480.webp 480w, img/highbury-northbank-800.webp 800w, img/highbury-northbank-1200.webp 1200w" sizes="(min-width:768px) 600px, 100vw" width="800" height="600" alt="Tribun North Bank Highbury dengan kursi merah dan atap, dilihat dari lapangan" class="aspect-[4/3]" loading="lazy" decoding="async">
   <figcaption class="figcap">Tribun North Bank, Highbury. Foto: Qwghlm via <a href="https://commons.wikimedia.org/wiki/File:Arsenal_Stadium_interior_North_Bank.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0</figcaption>
 </figure>
         
 <figure class="figure reveal">
-  <img src="img/kapten-1932.webp" alt="Laga di Highbury tahun 1932, dua kapten berjabat tangan" class="aspect-[16/9] object-[50%_35%]" loading="lazy" decoding="async">
+  <img src="img/kapten-1932-800.webp" srcset="img/kapten-1932-480.webp 480w, img/kapten-1932-800.webp 800w, img/kapten-1932-1000.webp 1000w" sizes="(min-width:768px) 600px, 100vw" width="800" height="1075" alt="Laga di Highbury tahun 1932, dua kapten berjabat tangan" class="aspect-[16/9] object-[50%_35%]" loading="lazy" decoding="async">
   <figcaption class="figcap">Highbury pada 1932. Domain publik via <a href="https://commons.wikimedia.org/wiki/File:Highbury_-_match_Racing_contre_Arsenal,_les_deux_capitaines_se_serrent_la_main_-_btv1b90499432.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
       </div>
@@ -131,7 +135,7 @@
     <div class="grid gap-6 order-2 md:order-1">
       
 <figure class="figure reveal">
-  <img src="img/emirates.webp" alt="Foto udara Emirates Stadium dengan atap putih melingkar di tengah kawasan London utara" class="aspect-[4/3]" loading="lazy" decoding="async">
+  <img src="img/emirates-800.webp" srcset="img/emirates-480.webp 480w, img/emirates-800.webp 800w, img/emirates-1200.webp 1200w" sizes="(min-width:768px) 600px, 100vw" width="800" height="599" alt="Foto udara Emirates Stadium dengan atap putih melingkar di tengah kawasan London utara" class="aspect-[4/3]" loading="lazy" decoding="async">
   <figcaption class="figcap">Emirates Stadium dari udara, 2022. Foto: Arne Müseler via <a href="https://commons.wikimedia.org/wiki/File:London_Emirates_Stadium_arsenal.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 DE</figcaption>
 </figure>
     </div>
@@ -171,12 +175,12 @@
     <div class="grid grid-cols-2 gap-4">
       
 <figure class="figure reveal">
-  <img src="img/udara-2007.webp" alt="Foto udara tahun 2007 memperlihatkan Emirates Stadium dan bekas Highbury" class="aspect-[3/4]" loading="lazy" decoding="async">
+  <img src="img/udara-2007-800.webp" srcset="img/udara-2007-480.webp 480w, img/udara-2007-800.webp 800w, img/udara-2007-1200.webp 1200w" sizes="(min-width:768px) 280px, 50vw" width="800" height="573" alt="Foto udara tahun 2007 memperlihatkan Emirates Stadium dan bekas Highbury" class="aspect-[3/4]" loading="lazy" decoding="async">
   <figcaption class="figcap">Emirates & Highbury dari udara, 2007. Foto: Peter McDermott via <a href="https://commons.wikimedia.org/wiki/File:Emirates_Stadium,_Highbury_and_its_surrounds_from_the_air.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 2.0</figcaption>
 </figure>
       
 <figure class="figure reveal">
-  <img src="img/highbury-square.webp" alt="Kompleks apartemen Highbury Square dengan taman di bekas lapangan" class="aspect-[3/4]" loading="lazy" decoding="async">
+  <img src="img/highbury-square-800.webp" srcset="img/highbury-square-480.webp 480w, img/highbury-square-800.webp 800w, img/highbury-square-1200.webp 1200w" sizes="(min-width:768px) 280px, 50vw" width="800" height="600" alt="Kompleks apartemen Highbury Square dengan taman di bekas lapangan" class="aspect-[3/4]" loading="lazy" decoding="async">
   <figcaption class="figcap">Highbury Square, 2024. Foto: Matt Brown via <a href="https://commons.wikimedia.org/wiki/File:Highbury_Square,_former_Arsenal_Stadium_2024-04-26.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY 2.0</figcaption>
 </figure>
     </div>
@@ -210,10 +214,5 @@
     </div>
   </div>
 </footer>
-<script src="vendor/gsap.min.js" defer></script>
-<script src="vendor/ScrollTrigger.min.js" defer></script>
-<script src="vendor/SplitText.min.js" defer></script>
-<script src="vendor/ScrambleTextPlugin.min.js" defer></script>
-<script src="main.js" defer></script>
 </body>
 </html>

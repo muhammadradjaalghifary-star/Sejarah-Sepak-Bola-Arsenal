@@ -10,9 +10,13 @@
 <meta name="theme-color" content="#F7F4EF">
 <link rel="icon" type="image/png" href="img/arsenal-crest.png">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap">
+<link id="fontsCss" rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap"></noscript>
+<link rel="stylesheet" href="style.css?v=3">
 <script>document.documentElement.classList.add('js','gsap-on')</script>
+<script src="app.js?v=3" defer></script>
 </head>
 <body>
 
@@ -20,7 +24,7 @@
 <header class="header sticky top-0 z-50 px-3 pt-3 sm:px-5">
   <div class="nav-pill relative mx-auto flex h-14 max-w-content items-center justify-between gap-4 rounded-full pl-3 pr-1.5 sm:pl-4">
     <a href="index.html" class="flex items-center gap-3" aria-label="Arsip Arsenal — beranda">
-      <img src="img/arsenal-crest.png" alt="Lambang Arsenal FC" width="30" height="35" class="h-8 w-auto">
+      <img src="img/arsenal-crest-72.webp" srcset="img/arsenal-crest-72.webp 72w, img/arsenal-crest-144.webp 144w" sizes="28px" width="72" height="85" alt="Lambang Arsenal FC" class="h-8 w-auto">
       <span class="leading-tight"><span class="block font-display text-[1.15rem] font-semibold">Arsip Arsenal</span><span class="block t-xs text-muted -mt-0.5">Sejarah · 1886–sekarang</span></span>
     </a>
     <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigasi utama">
@@ -71,7 +75,7 @@
   </div>
   
 <figure class="figure md:mt-6">
-  <img src="img/tim-1888.webp" alt="Foto hitam-putih skuad Royal Arsenal tahun 1888 berpose dengan seragam gelap" class="aspect-[16/10] grayscale-[20%]" fetchpriority="high" decoding="async">
+  <img src="img/tim-1888-800.webp" srcset="img/tim-1888-480.webp 480w, img/tim-1888-800.webp 800w, img/tim-1888-1200.webp 1200w" sizes="(min-width:768px) 600px, 100vw" width="800" height="450" alt="Foto hitam-putih skuad Royal Arsenal tahun 1888 berpose dengan seragam gelap" class="aspect-[16/10] grayscale-[20%]" fetchpriority="high" decoding="async">
   <figcaption class="figcap">Skuad Royal Arsenal, 1888. Domain publik via <a href="https://commons.wikimedia.org/wiki/File:Arsenal_1888_squad_photo.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
 </section>
@@ -177,7 +181,7 @@
           <p class="font-display t-xl mt-1">2000–2005</p>
           <p class="t-sm mt-1 font-medium">Era Emas Wenger</p>
         </div>
-        <div class="jersey-card w-20 shrink-0 overflow-hidden rounded-lg bg-white p-1 sm:w-24"><img src="img/jersey-2000-01.webp" alt="Jersey kandang Arsenal 2000/01" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
+        <div class="jersey-card w-20 shrink-0 overflow-hidden rounded-lg bg-white p-1 sm:w-24"><img src="img/jersey-2000-01-192.webp" srcset="img/jersey-2000-01-96.webp 96w, img/jersey-2000-01-192.webp 192w, img/jersey-2000-01-256.webp 256w" sizes="(min-width:640px) 88px, 72px" width="192" height="192" alt="Jersey kandang Arsenal 2000/01" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
       </div>
       <p class="t-sm mt-4 text-muted">Lima musim ketika Arsenal menjadi standar baru sepak bola Inggris: dua gelar liga, tiga Piala FA, dan satu musim tanpa kekalahan yang belum pernah diulang di era Premier League.</p>
       <span class="t-sm mt-auto inline-flex items-center gap-2 pt-5 font-semibold text-gunner">Baca era ini <span class="transition-transform group-hover:translate-x-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
@@ -189,7 +193,7 @@
           <p class="font-display t-xl mt-1">2006–2010</p>
           <p class="t-sm mt-1 font-medium">Rumah Baru, Tim Muda</p>
         </div>
-        <div class="jersey-card w-20 shrink-0 overflow-hidden rounded-lg bg-white p-1 sm:w-24"><img src="img/jersey-2006-07.webp" alt="Jersey kandang Arsenal 2006/07" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
+        <div class="jersey-card w-20 shrink-0 overflow-hidden rounded-lg bg-white p-1 sm:w-24"><img src="img/jersey-2006-07-192.webp" srcset="img/jersey-2006-07-96.webp 96w, img/jersey-2006-07-192.webp 192w, img/jersey-2006-07-256.webp 256w" sizes="(min-width:640px) 88px, 72px" width="192" height="192" alt="Jersey kandang Arsenal 2006/07" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
       </div>
       <p class="t-sm mt-4 text-muted">Pindah ke Emirates Stadium berarti utang besar untuk pembangunan. Wenger merespons dengan proyek pemain muda — sepak bola indah, tetapi trofi tak kunjung datang.</p>
       <span class="t-sm mt-auto inline-flex items-center gap-2 pt-5 font-semibold text-gunner">Baca era ini <span class="transition-transform group-hover:translate-x-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
@@ -201,7 +205,7 @@
           <p class="font-display t-xl mt-1">2011–2015</p>
           <p class="t-sm mt-1 font-medium">Menghapus Puasa Gelar</p>
         </div>
-        <div class="jersey-card w-20 shrink-0 overflow-hidden rounded-lg bg-white p-1 sm:w-24"><img src="img/jersey-2011-12.webp" alt="Jersey kandang Arsenal 2011/12" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
+        <div class="jersey-card w-20 shrink-0 overflow-hidden rounded-lg bg-white p-1 sm:w-24"><img src="img/jersey-2011-12-192.webp" srcset="img/jersey-2011-12-96.webp 96w, img/jersey-2011-12-192.webp 192w, img/jersey-2011-12-256.webp 256w" sizes="(min-width:640px) 88px, 72px" width="192" height="192" alt="Jersey kandang Arsenal 2011/12" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
       </div>
       <p class="t-sm mt-4 text-muted">Setelah kehilangan banyak pemain bintang, Arsenal mulai berbelanja besar. Hasilnya: puasa trofi sembilan tahun berakhir lewat dua Piala FA beruntun.</p>
       <span class="t-sm mt-auto inline-flex items-center gap-2 pt-5 font-semibold text-gunner">Baca era ini <span class="transition-transform group-hover:translate-x-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
@@ -213,7 +217,7 @@
           <p class="font-display t-xl mt-1">2016–2020</p>
           <p class="t-sm mt-1 font-medium">Akhir Sebuah Era</p>
         </div>
-        <div class="jersey-card w-20 shrink-0 overflow-hidden rounded-lg bg-white p-1 sm:w-24"><img src="img/jersey-2016-17.webp" alt="Jersey kandang Arsenal 2016/17" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
+        <div class="jersey-card w-20 shrink-0 overflow-hidden rounded-lg bg-white p-1 sm:w-24"><img src="img/jersey-2016-17-192.webp" srcset="img/jersey-2016-17-96.webp 96w, img/jersey-2016-17-192.webp 192w, img/jersey-2016-17-256.webp 256w" sizes="(min-width:640px) 88px, 72px" width="192" height="192" alt="Jersey kandang Arsenal 2016/17" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
       </div>
       <p class="t-sm mt-4 text-muted">Arsène Wenger pamit setelah hampir 22 tahun. Klub melewati masa transisi yang sulit sebelum Mikel Arteta, mantan kaptennya, mengambil alih.</p>
       <span class="t-sm mt-auto inline-flex items-center gap-2 pt-5 font-semibold text-gunner">Baca era ini <span class="transition-transform group-hover:translate-x-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
@@ -225,13 +229,13 @@
           <p class="font-display t-xl mt-1">2021–sekarang</p>
           <p class="t-sm mt-1 font-medium">Proyek Arteta</p>
         </div>
-        <div class="jersey-card w-20 shrink-0 overflow-hidden rounded-lg bg-white p-1 sm:w-24"><img src="img/jersey-2021-22.webp" alt="Jersey kandang Arsenal 2021/22" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
+        <div class="jersey-card w-20 shrink-0 overflow-hidden rounded-lg bg-white p-1 sm:w-24"><img src="img/jersey-2021-22-192.webp" srcset="img/jersey-2021-22-96.webp 96w, img/jersey-2021-22-192.webp 192w, img/jersey-2021-22-256.webp 256w" sizes="(min-width:640px) 88px, 72px" width="192" height="192" alt="Jersey kandang Arsenal 2021/22" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
       </div>
       <p class="t-sm mt-4 text-muted">Skuad termuda di liga, kepercayaan pada pelatih, dan tiga musim beruntun sebagai runner-up — hingga gelar liga pertama dalam 22 tahun pada 2025/26.</p>
       <span class="t-sm mt-auto inline-flex items-center gap-2 pt-5 font-semibold text-gunner">Baca era ini <span class="transition-transform group-hover:translate-x-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
     </a>
     <a href="stadion.html" class="reveal group relative flex min-h-[16rem] flex-col justify-end overflow-hidden rounded-2xl bg-ink p-6 text-white">
-      <img src="img/emirates-2016.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-45 transition-transform duration-700 group-hover:scale-105">
+      <img src="img/emirates-2016-800.webp" srcset="img/emirates-2016-480.webp 480w, img/emirates-2016-800.webp 800w, img/emirates-2016-1200.webp 1200w" sizes="(min-width:1024px) 368px, (min-width:640px) 50vw, 100vw" width="800" height="598" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-45 transition-transform duration-700 group-hover:scale-105">
       <div class="relative">
         <p class="t-xs font-semibold uppercase tracking-[0.14em] text-white/80">Halaman khusus</p>
         <p class="font-display t-xl mt-1">Stadion</p>
@@ -264,10 +268,5 @@
     </div>
   </div>
 </footer>
-<script src="vendor/gsap.min.js" defer></script>
-<script src="vendor/ScrollTrigger.min.js" defer></script>
-<script src="vendor/SplitText.min.js" defer></script>
-<script src="vendor/ScrambleTextPlugin.min.js" defer></script>
-<script src="main.js" defer></script>
 </body>
 </html>

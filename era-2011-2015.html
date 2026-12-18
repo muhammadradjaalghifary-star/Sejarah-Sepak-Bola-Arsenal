@@ -10,9 +10,13 @@
 <meta name="theme-color" content="#F7F4EF">
 <link rel="icon" type="image/png" href="img/arsenal-crest.png">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap">
+<link id="fontsCss" rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap"></noscript>
+<link rel="stylesheet" href="style.css?v=3">
 <script>document.documentElement.classList.add('js','gsap-on')</script>
+<script src="app.js?v=3" defer></script>
 </head>
 <body>
 
@@ -20,7 +24,7 @@
 <header class="header sticky top-0 z-50 px-3 pt-3 sm:px-5">
   <div class="nav-pill relative mx-auto flex h-14 max-w-content items-center justify-between gap-4 rounded-full pl-3 pr-1.5 sm:pl-4">
     <a href="index.html" class="flex items-center gap-3" aria-label="Arsip Arsenal — beranda">
-      <img src="img/arsenal-crest.png" alt="Lambang Arsenal FC" width="30" height="35" class="h-8 w-auto">
+      <img src="img/arsenal-crest-72.webp" srcset="img/arsenal-crest-72.webp 72w, img/arsenal-crest-144.webp 144w" sizes="28px" width="72" height="85" alt="Lambang Arsenal FC" class="h-8 w-auto">
       <span class="leading-tight"><span class="block font-display text-[1.15rem] font-semibold">Arsip Arsenal</span><span class="block t-xs text-muted -mt-0.5">Sejarah · 1886–sekarang</span></span>
     </a>
     <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigasi utama">
@@ -75,15 +79,15 @@
 <div class="pointer-events-none sticky top-[76px] z-40 px-3 sm:px-5">
   <nav aria-label="Lompat ke musim" class="season-rail nav-pill pointer-events-auto mx-auto flex max-w-content gap-2 overflow-x-auto rounded-full p-1.5">
     <a href="#musim-2011-12" class="flex shrink-0 items-center gap-2 rounded-full border border-line bg-paper py-1 pl-1 pr-3 t-xs font-semibold transition-colors hover:border-ink">
-      <span class="block w-7 overflow-hidden rounded-full bg-white"><img src="img/jersey-2011-12.webp" alt="" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></span>2011/12</a>
+      <span class="block w-7 overflow-hidden rounded-full bg-white"><img src="img/jersey-2011-12-96.webp" width="96" height="96" alt="" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></span>2011/12</a>
     <a href="#musim-2012-13" class="flex shrink-0 items-center gap-2 rounded-full border border-line bg-paper py-1 pl-1 pr-3 t-xs font-semibold transition-colors hover:border-ink">
-      <span class="block w-7 overflow-hidden rounded-full bg-white"><img src="img/jersey-2012-13.webp" alt="" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></span>2012/13</a>
+      <span class="block w-7 overflow-hidden rounded-full bg-white"><img src="img/jersey-2012-13-96.webp" width="96" height="96" alt="" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></span>2012/13</a>
     <a href="#musim-2013-14" class="flex shrink-0 items-center gap-2 rounded-full border border-line bg-paper py-1 pl-1 pr-3 t-xs font-semibold transition-colors hover:border-ink">
-      <span class="block w-7 overflow-hidden rounded-full bg-white"><img src="img/jersey-2013-14.webp" alt="" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></span>2013/14</a>
+      <span class="block w-7 overflow-hidden rounded-full bg-white"><img src="img/jersey-2013-14-96.webp" width="96" height="96" alt="" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></span>2013/14</a>
     <a href="#musim-2014-15" class="flex shrink-0 items-center gap-2 rounded-full border border-line bg-paper py-1 pl-1 pr-3 t-xs font-semibold transition-colors hover:border-ink">
-      <span class="block w-7 overflow-hidden rounded-full bg-white"><img src="img/jersey-2014-15.webp" alt="" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></span>2014/15</a>
+      <span class="block w-7 overflow-hidden rounded-full bg-white"><img src="img/jersey-2014-15-96.webp" width="96" height="96" alt="" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></span>2014/15</a>
     <a href="#musim-2015-16" class="flex shrink-0 items-center gap-2 rounded-full border border-line bg-paper py-1 pl-1 pr-3 t-xs font-semibold transition-colors hover:border-ink">
-      <span class="block w-7 overflow-hidden rounded-full bg-white"><img src="img/jersey-2015-16.webp" alt="" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></span>2015/16</a></nav>
+      <span class="block w-7 overflow-hidden rounded-full bg-white"><img src="img/jersey-2015-16-96.webp" width="96" height="96" alt="" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></span>2015/16</a></nav>
 </div>
 
 <section class="wrap" aria-label="Musim-musim 2011–2015">
@@ -91,7 +95,7 @@
   <article id="musim-2011-12" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
     <div class="md:sticky md:top-36 md:self-start">
       <div class="mx-auto max-w-[16rem] overflow-hidden rounded-2xl border border-line bg-white p-3 md:max-w-none">
-        <div class="jersey-card"><img src="img/jersey-2011-12.webp" alt="Foto jersey kandang resmi Arsenal musim 2011/12, buatan Nike dengan sponsor Fly Emirates" width="720" height="720" class="block aspect-square w-full object-contain " decoding="async"></div>
+        <div class="jersey-card"><img src="img/jersey-2011-12-256.webp" srcset="img/jersey-2011-12-256.webp 256w, img/jersey-2011-12-512.webp 512w" sizes="256px" width="256" height="256" alt="Foto jersey kandang resmi Arsenal musim 2011/12, buatan Nike dengan sponsor Fly Emirates" class="block aspect-square w-full object-contain " decoding="async"></div>
       </div>
       <p class="t-xs mt-3 text-center text-muted md:text-left"><span class="font-semibold text-ink">Jersey 2011/12</span> · Nike · Fly Emirates</p>
       <p class="t-xs mt-1 text-center text-muted md:text-left">Edisi ulang tahun ke-125 dengan lambang khusus berwarna emas.</p>
@@ -139,7 +143,7 @@
   <article id="musim-2012-13" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
     <div class="md:sticky md:top-36 md:self-start">
       <div class="mx-auto max-w-[16rem] overflow-hidden rounded-2xl border border-line bg-white p-3 md:max-w-none">
-        <div class="jersey-card"><img src="img/jersey-2012-13.webp" alt="Foto jersey kandang resmi Arsenal musim 2012/13, buatan Nike dengan sponsor Fly Emirates" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
+        <div class="jersey-card"><img src="img/jersey-2012-13-256.webp" srcset="img/jersey-2012-13-256.webp 256w, img/jersey-2012-13-512.webp 512w" sizes="256px" width="256" height="256" alt="Foto jersey kandang resmi Arsenal musim 2012/13, buatan Nike dengan sponsor Fly Emirates" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
       </div>
       <p class="t-xs mt-3 text-center text-muted md:text-left"><span class="font-semibold text-ink">Jersey 2012/13</span> · Nike · Fly Emirates</p>
       <p class="t-xs mt-1 text-center text-muted md:text-left">Kit 2012–14 dengan kerah polo putih.</p>
@@ -187,7 +191,7 @@
   <article id="musim-2013-14" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
     <div class="md:sticky md:top-36 md:self-start">
       <div class="mx-auto max-w-[16rem] overflow-hidden rounded-2xl border border-line bg-white p-3 md:max-w-none">
-        <div class="jersey-card"><img src="img/jersey-2013-14.webp" alt="Foto jersey kandang resmi Arsenal musim 2013/14, buatan Nike dengan sponsor Fly Emirates" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
+        <div class="jersey-card"><img src="img/jersey-2013-14-256.webp" srcset="img/jersey-2013-14-256.webp 256w, img/jersey-2013-14-512.webp 512w" sizes="256px" width="256" height="256" alt="Foto jersey kandang resmi Arsenal musim 2013/14, buatan Nike dengan sponsor Fly Emirates" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
       </div>
       <p class="t-xs mt-3 text-center text-muted md:text-left"><span class="font-semibold text-ink">Jersey 2013/14</span> · Nike · Fly Emirates</p>
       <p class="t-xs mt-1 text-center text-muted md:text-left">Jersey Nike terakhir — kerja sama yang dimulai sejak 1994.</p>
@@ -235,7 +239,7 @@
   <article id="musim-2014-15" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
     <div class="md:sticky md:top-36 md:self-start">
       <div class="mx-auto max-w-[16rem] overflow-hidden rounded-2xl border border-line bg-white p-3 md:max-w-none">
-        <div class="jersey-card"><img src="img/jersey-2014-15.webp" alt="Foto jersey kandang resmi Arsenal musim 2014/15, buatan Puma dengan sponsor Fly Emirates" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
+        <div class="jersey-card"><img src="img/jersey-2014-15-256.webp" srcset="img/jersey-2014-15-256.webp 256w, img/jersey-2014-15-512.webp 512w" sizes="256px" width="256" height="256" alt="Foto jersey kandang resmi Arsenal musim 2014/15, buatan Puma dengan sponsor Fly Emirates" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
       </div>
       <p class="t-xs mt-3 text-center text-muted md:text-left"><span class="font-semibold text-ink">Jersey 2014/15</span> · Puma · Fly Emirates</p>
       <p class="t-xs mt-1 text-center text-muted md:text-left">Debut Puma sebagai pemasok jersey Arsenal.</p>
@@ -283,7 +287,7 @@
   <article id="musim-2015-16" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
     <div class="md:sticky md:top-36 md:self-start">
       <div class="mx-auto max-w-[16rem] overflow-hidden rounded-2xl border border-line bg-white p-3 md:max-w-none">
-        <div class="jersey-card"><img src="img/jersey-2015-16.webp" alt="Foto jersey kandang resmi Arsenal musim 2015/16, buatan Puma dengan sponsor Fly Emirates" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
+        <div class="jersey-card"><img src="img/jersey-2015-16-256.webp" srcset="img/jersey-2015-16-256.webp 256w, img/jersey-2015-16-512.webp 512w" sizes="256px" width="256" height="256" alt="Foto jersey kandang resmi Arsenal musim 2015/16, buatan Puma dengan sponsor Fly Emirates" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
       </div>
       <p class="t-xs mt-3 text-center text-muted md:text-left"><span class="font-semibold text-ink">Jersey 2015/16</span> · Puma · Fly Emirates</p>
       <p class="t-xs mt-1 text-center text-muted md:text-left">Kit Puma kedua dengan kerah V.</p>
@@ -359,10 +363,5 @@
     </div>
   </div>
 </footer>
-<script src="vendor/gsap.min.js" defer></script>
-<script src="vendor/ScrollTrigger.min.js" defer></script>
-<script src="vendor/SplitText.min.js" defer></script>
-<script src="vendor/ScrambleTextPlugin.min.js" defer></script>
-<script src="main.js" defer></script>
 </body>
 </html>

@@ -10,9 +10,13 @@
 <meta name="theme-color" content="#F7F4EF">
 <link rel="icon" type="image/png" href="img/arsenal-crest.png">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap">
+<link id="fontsCss" rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap"></noscript>
+<link rel="stylesheet" href="style.css?v=3">
 <script>document.documentElement.classList.add('js','gsap-on')</script>
+<script src="app.js?v=3" defer></script>
 </head>
 <body>
 
@@ -20,7 +24,7 @@
 <header class="header sticky top-0 z-50 px-3 pt-3 sm:px-5">
   <div class="nav-pill relative mx-auto flex h-14 max-w-content items-center justify-between gap-4 rounded-full pl-3 pr-1.5 sm:pl-4">
     <a href="index.html" class="flex items-center gap-3" aria-label="Arsip Arsenal — beranda">
-      <img src="img/arsenal-crest.png" alt="Lambang Arsenal FC" width="30" height="35" class="h-8 w-auto">
+      <img src="img/arsenal-crest-72.webp" srcset="img/arsenal-crest-72.webp 72w, img/arsenal-crest-144.webp 144w" sizes="28px" width="72" height="85" alt="Lambang Arsenal FC" class="h-8 w-auto">
       <span class="leading-tight"><span class="block font-display text-[1.15rem] font-semibold">Arsip Arsenal</span><span class="block t-xs text-muted -mt-0.5">Sejarah · 1886–sekarang</span></span>
     </a>
     <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigasi utama">
@@ -75,17 +79,17 @@
 <div class="pointer-events-none sticky top-[76px] z-40 px-3 sm:px-5">
   <nav aria-label="Lompat ke musim" class="season-rail nav-pill pointer-events-auto mx-auto flex max-w-content gap-2 overflow-x-auto rounded-full p-1.5">
     <a href="#musim-2000-01" class="flex shrink-0 items-center gap-2 rounded-full border border-line bg-paper py-1 pl-1 pr-3 t-xs font-semibold transition-colors hover:border-ink">
-      <span class="block w-7 overflow-hidden rounded-full bg-white"><img src="img/jersey-2000-01.webp" alt="" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></span>2000/01</a>
+      <span class="block w-7 overflow-hidden rounded-full bg-white"><img src="img/jersey-2000-01-96.webp" width="96" height="96" alt="" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></span>2000/01</a>
     <a href="#musim-2001-02" class="flex shrink-0 items-center gap-2 rounded-full border border-line bg-paper py-1 pl-1 pr-3 t-xs font-semibold transition-colors hover:border-ink">
-      <span class="block w-7 overflow-hidden rounded-full bg-white"><img src="img/jersey-2001-02.webp" alt="" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></span>2001/02</a>
+      <span class="block w-7 overflow-hidden rounded-full bg-white"><img src="img/jersey-2001-02-96.webp" width="96" height="96" alt="" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></span>2001/02</a>
     <a href="#musim-2002-03" class="flex shrink-0 items-center gap-2 rounded-full border border-line bg-paper py-1 pl-1 pr-3 t-xs font-semibold transition-colors hover:border-ink">
-      <span class="block w-7 overflow-hidden rounded-full bg-white"><img src="img/jersey-2002-03.webp" alt="" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></span>2002/03</a>
+      <span class="block w-7 overflow-hidden rounded-full bg-white"><img src="img/jersey-2002-03-96.webp" width="96" height="96" alt="" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></span>2002/03</a>
     <a href="#musim-2003-04" class="flex shrink-0 items-center gap-2 rounded-full border border-line bg-paper py-1 pl-1 pr-3 t-xs font-semibold transition-colors hover:border-ink">
-      <span class="block w-7 overflow-hidden rounded-full bg-white"><img src="img/jersey-2003-04.webp" alt="" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></span>2003/04</a>
+      <span class="block w-7 overflow-hidden rounded-full bg-white"><img src="img/jersey-2003-04-96.webp" width="96" height="96" alt="" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></span>2003/04</a>
     <a href="#musim-2004-05" class="flex shrink-0 items-center gap-2 rounded-full border border-line bg-paper py-1 pl-1 pr-3 t-xs font-semibold transition-colors hover:border-ink">
-      <span class="block w-7 overflow-hidden rounded-full bg-white"><img src="img/jersey-2004-05.webp" alt="" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></span>2004/05</a>
+      <span class="block w-7 overflow-hidden rounded-full bg-white"><img src="img/jersey-2004-05-96.webp" width="96" height="96" alt="" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></span>2004/05</a>
     <a href="#musim-2005-06" class="flex shrink-0 items-center gap-2 rounded-full border border-line bg-paper py-1 pl-1 pr-3 t-xs font-semibold transition-colors hover:border-ink">
-      <span class="block w-7 overflow-hidden rounded-full bg-white"><img src="img/jersey-2005-06.webp" alt="" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></span>2005/06</a></nav>
+      <span class="block w-7 overflow-hidden rounded-full bg-white"><img src="img/jersey-2005-06-96.webp" width="96" height="96" alt="" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></span>2005/06</a></nav>
 </div>
 
 <section class="wrap" aria-label="Musim-musim 2000–2005">
@@ -93,7 +97,7 @@
   <article id="musim-2000-01" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
     <div class="md:sticky md:top-36 md:self-start">
       <div class="mx-auto max-w-[16rem] overflow-hidden rounded-2xl border border-line bg-white p-3 md:max-w-none">
-        <div class="jersey-card"><img src="img/jersey-2000-01.webp" alt="Foto jersey kandang resmi Arsenal musim 2000/01, buatan Nike dengan sponsor Dreamcast" width="720" height="720" class="block aspect-square w-full object-contain " decoding="async"></div>
+        <div class="jersey-card"><img src="img/jersey-2000-01-256.webp" srcset="img/jersey-2000-01-256.webp 256w, img/jersey-2000-01-512.webp 512w" sizes="256px" width="256" height="256" alt="Foto jersey kandang resmi Arsenal musim 2000/01, buatan Nike dengan sponsor Dreamcast" class="block aspect-square w-full object-contain " decoding="async"></div>
       </div>
       <p class="t-xs mt-3 text-center text-muted md:text-left"><span class="font-semibold text-ink">Jersey 2000/01</span> · Nike · Dreamcast</p>
       <p class="t-xs mt-1 text-center text-muted md:text-left">Kit kandang 2000–02 buatan Nike dengan sponsor Dreamcast milik SEGA.</p>
@@ -141,7 +145,7 @@
   <article id="musim-2001-02" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
     <div class="md:sticky md:top-36 md:self-start">
       <div class="mx-auto max-w-[16rem] overflow-hidden rounded-2xl border border-line bg-white p-3 md:max-w-none">
-        <div class="jersey-card"><img src="img/jersey-2001-02.webp" alt="Foto jersey kandang resmi Arsenal musim 2001/02, buatan Nike dengan sponsor Dreamcast" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
+        <div class="jersey-card"><img src="img/jersey-2001-02-256.webp" srcset="img/jersey-2001-02-256.webp 256w, img/jersey-2001-02-512.webp 512w" sizes="256px" width="256" height="256" alt="Foto jersey kandang resmi Arsenal musim 2001/02, buatan Nike dengan sponsor Dreamcast" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
       </div>
       <p class="t-xs mt-3 text-center text-muted md:text-left"><span class="font-semibold text-ink">Jersey 2001/02</span> · Nike · Dreamcast</p>
       <p class="t-xs mt-1 text-center text-muted md:text-left">Jersey yang sama dengan musim sebelumnya — dipakai saat meraih Double 2002.</p>
@@ -189,7 +193,7 @@
   <article id="musim-2002-03" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
     <div class="md:sticky md:top-36 md:self-start">
       <div class="mx-auto max-w-[16rem] overflow-hidden rounded-2xl border border-line bg-white p-3 md:max-w-none">
-        <div class="jersey-card"><img src="img/jersey-2002-03.webp" alt="Foto jersey kandang resmi Arsenal musim 2002/03, buatan Nike dengan sponsor O2" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
+        <div class="jersey-card"><img src="img/jersey-2002-03-256.webp" srcset="img/jersey-2002-03-256.webp 256w, img/jersey-2002-03-512.webp 512w" sizes="256px" width="256" height="256" alt="Foto jersey kandang resmi Arsenal musim 2002/03, buatan Nike dengan sponsor O2" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
       </div>
       <p class="t-xs mt-3 text-center text-muted md:text-left"><span class="font-semibold text-ink">Jersey 2002/03</span> · Nike · O2</p>
       <p class="t-xs mt-1 text-center text-muted md:text-left">O2 menggantikan Dreamcast sebagai sponsor dada mulai 2002.</p>
@@ -237,7 +241,7 @@
   <article id="musim-2003-04" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
     <div class="md:sticky md:top-36 md:self-start">
       <div class="mx-auto max-w-[16rem] overflow-hidden rounded-2xl border border-line bg-white p-3 md:max-w-none">
-        <div class="jersey-card"><img src="img/jersey-2003-04.webp" alt="Foto jersey kandang resmi Arsenal musim 2003/04, buatan Nike dengan sponsor O2" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
+        <div class="jersey-card"><img src="img/jersey-2003-04-256.webp" srcset="img/jersey-2003-04-256.webp 256w, img/jersey-2003-04-512.webp 512w" sizes="256px" width="256" height="256" alt="Foto jersey kandang resmi Arsenal musim 2003/04, buatan Nike dengan sponsor O2" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
       </div>
       <p class="t-xs mt-3 text-center text-muted md:text-left"><span class="font-semibold text-ink">Jersey 2003/04</span> · Nike · O2</p>
       <p class="t-xs mt-1 text-center text-muted md:text-left">Jersey merah-putih sederhana yang identik dengan musim tanpa kekalahan.</p>
@@ -285,7 +289,7 @@
   <article id="musim-2004-05" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
     <div class="md:sticky md:top-36 md:self-start">
       <div class="mx-auto max-w-[16rem] overflow-hidden rounded-2xl border border-line bg-white p-3 md:max-w-none">
-        <div class="jersey-card"><img src="img/jersey-2004-05.webp" alt="Foto jersey kandang resmi Arsenal musim 2004/05, buatan Nike dengan sponsor O2" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
+        <div class="jersey-card"><img src="img/jersey-2004-05-256.webp" srcset="img/jersey-2004-05-256.webp 256w, img/jersey-2004-05-512.webp 512w" sizes="256px" width="256" height="256" alt="Foto jersey kandang resmi Arsenal musim 2004/05, buatan Nike dengan sponsor O2" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
       </div>
       <p class="t-xs mt-3 text-center text-muted md:text-left"><span class="font-semibold text-ink">Jersey 2004/05</span> · Nike · O2</p>
       <p class="t-xs mt-1 text-center text-muted md:text-left">Sentuhan emas pada kerah dan detail, jersey terakhir yang membawa trofi era Highbury.</p>
@@ -333,7 +337,7 @@
   <article id="musim-2005-06" data-season class="reveal grid gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-14 md:py-16">
     <div class="md:sticky md:top-36 md:self-start">
       <div class="mx-auto max-w-[16rem] overflow-hidden rounded-2xl border border-line bg-white p-3 md:max-w-none">
-        <div class="jersey-card"><img src="img/jersey-2005-06.webp" alt="Foto jersey kandang resmi Arsenal musim 2005/06, buatan Nike dengan sponsor O2" width="720" height="720" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
+        <div class="jersey-card"><img src="img/jersey-2005-06-256.webp" srcset="img/jersey-2005-06-256.webp 256w, img/jersey-2005-06-512.webp 512w" sizes="256px" width="256" height="256" alt="Foto jersey kandang resmi Arsenal musim 2005/06, buatan Nike dengan sponsor O2" class="block aspect-square w-full object-contain " loading="lazy" decoding="async"></div>
       </div>
       <p class="t-xs mt-3 text-center text-muted md:text-left"><span class="font-semibold text-ink">Jersey 2005/06</span> · Nike · O2</p>
       <p class="t-xs mt-1 text-center text-muted md:text-left">Kit redcurrant dengan huruf emas, meniru warna jersey awal di Highbury tahun 1913.</p>
@@ -409,10 +413,5 @@
     </div>
   </div>
 </footer>
-<script src="vendor/gsap.min.js" defer></script>
-<script src="vendor/ScrollTrigger.min.js" defer></script>
-<script src="vendor/SplitText.min.js" defer></script>
-<script src="vendor/ScrambleTextPlugin.min.js" defer></script>
-<script src="main.js" defer></script>
 </body>
 </html>

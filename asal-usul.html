@@ -10,9 +10,13 @@
 <meta name="theme-color" content="#F7F4EF">
 <link rel="icon" type="image/png" href="img/arsenal-crest.png">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap">
+<link id="fontsCss" rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,401&f[]=switzer@400,500,600,700&display=swap"></noscript>
+<link rel="stylesheet" href="style.css?v=3">
 <script>document.documentElement.classList.add('js','gsap-on')</script>
+<script src="app.js?v=3" defer></script>
 </head>
 <body>
 
@@ -20,7 +24,7 @@
 <header class="header sticky top-0 z-50 px-3 pt-3 sm:px-5">
   <div class="nav-pill relative mx-auto flex h-14 max-w-content items-center justify-between gap-4 rounded-full pl-3 pr-1.5 sm:pl-4">
     <a href="index.html" class="flex items-center gap-3" aria-label="Arsip Arsenal — beranda">
-      <img src="img/arsenal-crest.png" alt="Lambang Arsenal FC" width="30" height="35" class="h-8 w-auto">
+      <img src="img/arsenal-crest-72.webp" srcset="img/arsenal-crest-72.webp 72w, img/arsenal-crest-144.webp 144w" sizes="28px" width="72" height="85" alt="Lambang Arsenal FC" class="h-8 w-auto">
       <span class="leading-tight"><span class="block font-display text-[1.15rem] font-semibold">Arsip Arsenal</span><span class="block t-xs text-muted -mt-0.5">Sejarah · 1886–sekarang</span></span>
     </a>
     <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigasi utama">
@@ -68,7 +72,7 @@
 <section class="wrap">
   
 <figure class="figure ">
-  <img src="img/dial-square-1888.webp" alt="Foto lama tim Woolwich Arsenal tahun 1888 dalam pameran, para pemain berpose dengan kumis dan seragam gelap" class="aspect-[16/9] md:aspect-[21/9] object-[50%_35%]" fetchpriority="high" decoding="async">
+  <img src="img/dial-square-1888-1200.webp" srcset="img/dial-square-1888-480.webp 480w, img/dial-square-1888-800.webp 800w, img/dial-square-1888-1200.webp 1200w" sizes="(min-width:1152px) 1152px, 100vw" width="1200" height="1114" alt="Foto lama tim Woolwich Arsenal tahun 1888 dalam pameran, para pemain berpose dengan kumis dan seragam gelap" class="aspect-[16/9] md:aspect-[21/9] object-[50%_35%]" fetchpriority="high" decoding="async">
   <figcaption class="figcap">Tim Royal Arsenal 1888, dipajang di Arsenal Museum. Foto: David Holt via <a href="https://commons.wikimedia.org/wiki/File:Flickr_-_davehighbury_-_Woolwich_Arsenal_Team_1888_London_(3)_Dial_Square_FC..jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 2.0</figcaption>
 </figure>
 </section>
@@ -82,7 +86,7 @@
   </div>
   
 <figure class="figure reveal">
-  <img src="img/dial-arch.webp" alt="Rekonstruksi gapura Dial Arch dengan patung dua pria berpakaian era Victoria" class="aspect-[4/3]" loading="lazy" decoding="async">
+  <img src="img/dial-arch-800.webp" srcset="img/dial-arch-480.webp 480w, img/dial-arch-800.webp 800w, img/dial-arch-1200.webp 1200w" sizes="(min-width:768px) 600px, 100vw" width="800" height="600" alt="Rekonstruksi gapura Dial Arch dengan patung dua pria berpakaian era Victoria" class="aspect-[4/3]" loading="lazy" decoding="async">
   <figcaption class="figcap">Rekonstruksi Dial Arch di Woolwich. Foto: Matt Brown via <a href="https://commons.wikimedia.org/wiki/File:Recreation_of_the_Dial_Arch,_Woolwich_2024-04-26.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY 2.0</figcaption>
 </figure>
 </article>
@@ -97,12 +101,12 @@
   <div class="mt-10 grid gap-6 md:grid-cols-2">
     
 <figure class="figure reveal">
-  <img src="img/manor-1905.webp" alt="Foto hitam-putih pertandingan Woolwich Arsenal melawan Everton di Manor Ground, pemain berebut bola di depan gawang" class="aspect-[16/10]" loading="lazy" decoding="async">
+  <img src="img/manor-1905-800.webp" srcset="img/manor-1905-480.webp 480w, img/manor-1905-800.webp 800w, img/manor-1905-1200.webp 1200w" sizes="(min-width:768px) 600px, 100vw" width="800" height="451" alt="Foto hitam-putih pertandingan Woolwich Arsenal melawan Everton di Manor Ground, pemain berebut bola di depan gawang" class="aspect-[16/10]" loading="lazy" decoding="async">
   <figcaption class="figcap">Woolwich Arsenal vs Everton di Manor Ground, 22 April 1905. Domain publik via <a href="https://commons.wikimedia.org/wiki/File:Manor_Ground,_Woolwich_Arsenal_vs._Everton.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
     
 <figure class="figure reveal">
-  <img src="img/manor-kop-1906.webp" alt="Kerumunan penonton padat di tribun Spion Kop Manor Ground tahun 1906" class="aspect-[16/10]" loading="lazy" decoding="async">
+  <img src="img/manor-kop-1906-800.webp" srcset="img/manor-kop-1906-480.webp 480w, img/manor-kop-1906-800.webp 800w, img/manor-kop-1906-1200.webp 1200w" sizes="(min-width:768px) 600px, 100vw" width="800" height="503" alt="Kerumunan penonton padat di tribun Spion Kop Manor Ground tahun 1906" class="aspect-[16/10]" loading="lazy" decoding="async">
   <figcaption class="figcap">Penonton di tribun Spion Kop, Manor Ground, 1906. Domain publik via <a href="https://commons.wikimedia.org/wiki/File:Spion_Kop,_Manor_Ground.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
   </div>
@@ -111,7 +115,7 @@
 <section class="wrap mt-20 grid gap-12 md:mt-28 md:grid-cols-[1.1fr_1fr] md:gap-16">
   
 <figure class="figure reveal order-2 md:order-1">
-  <img src="img/highbury-1932.webp" alt="Foto hitam-putih aksi di depan gawang dalam laga di Highbury tahun 1932" class="aspect-[4/5] object-top" loading="lazy" decoding="async">
+  <img src="img/highbury-1932-800.webp" srcset="img/highbury-1932-480.webp 480w, img/highbury-1932-800.webp 800w, img/highbury-1932-1000.webp 1000w" sizes="(min-width:768px) 600px, 100vw" width="800" height="1075" alt="Foto hitam-putih aksi di depan gawang dalam laga di Highbury tahun 1932" class="aspect-[4/5] object-top" loading="lazy" decoding="async">
   <figcaption class="figcap">Laga di Highbury, 1932 (Planet News). Domain publik via <a href="https://commons.wikimedia.org/wiki/File:Highbury_-_match_Racing_contre_Arsenal_-_une_phase_du_match_-_btv1b9049944g.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
   <div class="reveal order-1 md:order-2 md:pt-8">
@@ -126,7 +130,7 @@
 <section class="mt-20 bg-ink py-16 text-white md:mt-28 md:py-24">
   <div class="wrap grid items-center gap-10 md:grid-cols-[auto_1fr] md:gap-16">
     <figure class="reveal mx-auto w-48 md:w-60">
-      <img src="img/chapman.webp" alt="Potret hitam-putih Herbert Chapman mengenakan jas dan dasi" loading="lazy" class="aspect-[5/6] w-full rounded-md object-cover grayscale">
+      <img src="img/chapman-240.webp" srcset="img/chapman-240.webp 240w, img/chapman-480.webp 480w" sizes="(min-width:768px) 240px, 192px" width="240" height="285" alt="Potret hitam-putih Herbert Chapman mengenakan jas dan dasi" loading="lazy" class="aspect-[5/6] w-full rounded-md object-cover grayscale">
       <figcaption class="t-xs mt-2 text-white/70">Herbert Chapman. Domain publik via <a class="underline" href="https://commons.wikimedia.org/wiki/File:Herbert_Chapman.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
     </figure>
     <div class="reveal">
@@ -151,17 +155,17 @@
   <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
     
 <figure class="figure reveal">
-  <img src="img/tim-1888.webp" alt="Skuad Royal Arsenal tahun 1888 berpose dalam tiga baris" class="aspect-[4/3]" loading="lazy" decoding="async">
+  <img src="img/tim-1888-800.webp" srcset="img/tim-1888-480.webp 480w, img/tim-1888-800.webp 800w, img/tim-1888-1200.webp 1200w" sizes="(min-width:1024px) 368px, (min-width:640px) 50vw, 100vw" width="800" height="450" alt="Skuad Royal Arsenal tahun 1888 berpose dalam tiga baris" class="aspect-[4/3]" loading="lazy" decoding="async">
   <figcaption class="figcap">Skuad Royal Arsenal, 1888. Domain publik via <a href="https://commons.wikimedia.org/wiki/File:Arsenal_1888_squad_photo.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
     
 <figure class="figure reveal">
-  <img src="img/kapten-1932.webp" alt="Dua kapten tim berjabat tangan di lapangan Highbury disaksikan wasit, tahun 1932" class="aspect-[4/3] object-[50%_30%]" loading="lazy" decoding="async">
+  <img src="img/kapten-1932-800.webp" srcset="img/kapten-1932-480.webp 480w, img/kapten-1932-800.webp 800w, img/kapten-1932-1000.webp 1000w" sizes="(min-width:1024px) 368px, (min-width:640px) 50vw, 100vw" width="800" height="1075" alt="Dua kapten tim berjabat tangan di lapangan Highbury disaksikan wasit, tahun 1932" class="aspect-[4/3] object-[50%_30%]" loading="lazy" decoding="async">
   <figcaption class="figcap">Jabat tangan kapten sebelum laga di Highbury, 1932. Domain publik via <a href="https://commons.wikimedia.org/wiki/File:Highbury_-_match_Racing_contre_Arsenal,_les_deux_capitaines_se_serrent_la_main_-_btv1b90499432.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
     
 <figure class="figure reveal">
-  <img src="img/manor-kop-1906.webp" alt="Penonton memadati tribun Manor Ground" class="aspect-[4/3]" loading="lazy" decoding="async">
+  <img src="img/manor-kop-1906-800.webp" srcset="img/manor-kop-1906-480.webp 480w, img/manor-kop-1906-800.webp 800w, img/manor-kop-1906-1200.webp 1200w" sizes="(min-width:1024px) 368px, (min-width:640px) 50vw, 100vw" width="800" height="503" alt="Penonton memadati tribun Manor Ground" class="aspect-[4/3]" loading="lazy" decoding="async">
   <figcaption class="figcap">Suporter di Manor Ground, 1906. Domain publik via <a href="https://commons.wikimedia.org/wiki/File:Spion_Kop,_Manor_Ground.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
 </figure>
   </div>
@@ -194,10 +198,5 @@
     </div>
   </div>
 </footer>
-<script src="vendor/gsap.min.js" defer></script>
-<script src="vendor/ScrollTrigger.min.js" defer></script>
-<script src="vendor/SplitText.min.js" defer></script>
-<script src="vendor/ScrambleTextPlugin.min.js" defer></script>
-<script src="main.js" defer></script>
 </body>
 </html>
